@@ -1,0 +1,66 @@
+name: ApplyGo CI pipeline
+
+# Fresh-install replay of neon/migrations, SQL regressions and the real applygo-mcp
+# service sweep against a disposable database (scripts/verify/verify-pipeline.mjs). Split out of
+# ci.yml so its runner starts only when a change can affect it (see the cost
+# notes there). workflow_dispatch runs it on demand.
+on:
+  pull_request:
+    paths:
+      - 'neon/**'
+      - 'scripts/verify/verify-pipeline*.mjs'
+      - 'scripts/verify/verify-identity-recovery-concurrency.mjs'
+      - 'scripts/sweep/**'
+      - '.github/workflows/ci-pipeline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pipeline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install database client
+        run: npm install --no-save --no-package-lock --no-audit --no-fund postgres@3.4.9
+
+      - name: Verify complete pipeline
+        env:
+          APPLYGO_VERIFY_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+        run: |
+          node --test scripts/verify/verify-pipeline-target.test.mjs
+          node scripts/verify/verify-pipeline.mjs --evidence pipeline-evidence.json
+          node scripts/verify/verify-identity-recovery-concurrency.mjs
+
+      - name: Keep verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-evidence
+          path: pipeline-evidence.json
+          if-no-files-found: ignore
+          # Test evidence is only read right after the run; keep it briefly to avoid storage charges.
+          retention-days: 3

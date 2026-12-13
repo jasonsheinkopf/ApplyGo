@@ -1,0 +1,25 @@
+{
+  "data": {
+    "jobPosting": {
+      "id": "11111111-2222-4333-8444-555555555555",
+      "title": "Platform Engineer (synthetic fixture)",
+      "applicationForm": {"sections": [{"title": "", "fieldEntries": [
+        {"field": {"id": "a1", "path": "_systemfield_name", "title": "Name", "type": "String", "isDeactivated": false}, "isRequired": true},
+        {"field": {"id": "a2", "path": "_systemfield_email", "title": "Email", "type": "Email"}, "isRequired": true},
+        {"field": {"id": "a3", "path": "_systemfield_resume", "title": "Resume", "type": "File"}, "isRequired": true},
+        {"field": {"id": "a4", "path": "a4", "title": "Phone", "type": "Phone"}, "isRequired": false},
+        {"field": {"id": "a5", "path": "_systemfield_location", "title": "Which country do you intend to work from?", "type": "Location"}, "isRequired": true},
+        {"field": {"id": "a6", "path": "a6", "title": "Will you now or in the future require sponsorship for employment visa status?", "type": "Boolean"}, "isRequired": true},
+        {"field": {"id": "a7", "path": "a7", "title": "How many years of relevant experience do you have?", "type": "ValueSelect", "selectableValues": [{"label": "0-2", "value": "x1"}, {"label": "3-5", "value": "x2"}, {"label": "Archived", "value": "x3", "isArchived": true}]}, "isRequired": true},
+        {"field": {"id": "a8", "path": "a8", "title": "Describe a project you are proud of.", "type": "LongText"}, "isRequired": false},
+        {"field": {"id": "a9", "path": "a9", "title": "Old question", "type": "String", "isDeactivated": true}, "isRequired": false}
+      ]}]},
+      "surveyForms": [
+        {"sections": [{"fieldEntries": [
+          {"field": {"id": "s1", "path": "_systemfield_eeoc_gender", "title": "Gender", "type": "ValueSelect", "selectableValues": [{"label": "Decline to self-identify", "value": "d"}]}, "isRequired": false},
+          {"field": {"id": "s2", "path": "s2", "title": "What is your current age?", "type": "ValueSelect", "selectableValues": [{"label": "Under 30", "value": "u30"}]}, "isRequired": false}
+        ]}]}
+      ]
+    }
+  }
+}

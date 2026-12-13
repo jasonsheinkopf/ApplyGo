@@ -1,0 +1,24 @@
+Lead batch for ApplyGo
+
+Company: Wingtip Systems
+Careers: https://wingtip.test/careers
+ATS: SmartRecruiters
+Board: https://jobs.smartrecruiters.com/WingtipSystems
+Location: Los Angeles, CA; hybrid
+Roles: Field Applications Engineer
+Notes: posts infrequently; check monthly
+
+---
+
+Company: Proseware Automation
+Careers: https://proseware.test/careers
+ATS: Gem
+Board: https://jobs.gem.com/proseware
+Location: Fremont, CA
+
+---
+
+Company: Woodgrove Sensors
+Careers: https://woodgrove.test/careers
+ATS: Ashby (board not found yet)
+Location: Remote

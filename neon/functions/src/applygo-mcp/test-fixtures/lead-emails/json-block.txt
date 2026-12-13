@@ -1,0 +1,29 @@
+Two employers for ApplyGo. Prose summary for the human reader:
+Example Co looks strong; Fabrikam Labs is on a custom page.
+
+```applygo-leads
+{
+  "schema": "applygo_leads_v1",
+  "companies": [
+    {
+      "name": "Example Co",
+      "careers_url": "https://example.test/careers",
+      "board_url": "https://jobs.ashbyhq.com/exampleco",
+      "location": "San Francisco, CA; hybrid",
+      "roles": ["Developer Relations Engineer"],
+      "pay": "unverified",
+      "notes": "teaching overlap",
+      "jobs": [{"url": "https://jobs.ashbyhq.com/exampleco/3f2b8c1e-1a2b-4c3d-9e8f-0a1b2c3d4e5f", "title": "Developer Advocate", "posted": "2026-10-12", "salary": "$150k-$180k"}]
+    },
+    {
+      "name": "Fabrikam Labs",
+      "careers_url": "https://fabrikam.test/careers",
+      "ats": "custom",
+      "location": "Remote (US)",
+      "roles": ["Forward Deployed Engineer"]
+    }
+  ]
+}
+```
+
+— Muse

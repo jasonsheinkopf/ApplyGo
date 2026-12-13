@@ -1,0 +1,88 @@
+name: ApplyGo Cost Check
+
+# Daily Neon cost check with automatic price alerts (#1466); docs/getting-started/costs.md.
+# Disabled by default: the job runs only when the repository variable
+# APPLYGO_COST_CHECK_ENABLED is exactly 'true'. It reads the Neon project's usage
+# counters for the current billing period, projects the month and fails the run the
+# first time each month the projection crosses a threshold (default $20, $30, $40),
+# or when transfer jumps more than 15 GB in 24 hours. A failed scheduled run is the
+# alert: GitHub emails the person who last changed this workflow's schedule (normally
+# the repository owner), under their default Actions notification settings.
+#
+# Logs are public on a public repository or fork, so the run prints dollars, GB and
+# CU-hours only, never the project ID. It never runs on pull requests, so a fork's
+# pull request never needs these secrets. A repository that has not set the check up
+# skips cleanly: without the variable the job is skipped, and with it but without
+# NEON_API_KEY the run ends successfully with one notice.
+
+on:
+  schedule:
+    # Daily at 07:41 UTC, off the hour to avoid the scheduler's top-of-hour backlog.
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: applygo-cost-check
+  cancel-in-progress: false
+
+jobs:
+  cost-check:
+    if: vars.APPLYGO_COST_CHECK_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the cost check is set up
+        id: setup
+        shell: bash
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+        run: |
+          if [[ -z "${NEON_API_KEY// /}" ]]; then
+            echo '::notice title=Cost check not set up::Skipped: set the NEON_API_KEY secret (docs/getting-started/costs.md).'
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          node-version: '24'
+
+      # The previous reading (amounts and thresholds already alerted this month only), so
+      # each threshold alerts once a month and the 24-hour transfer jump can be measured.
+      - name: Restore the previous reading
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .applygo-cost
+          key: applygo-cost-state-
+          restore-keys: applygo-cost-state-
+
+      - name: Check Neon costs
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          # The project the deploy workflow uses; a secret of the same name wins (masked in logs).
+          # When both are empty, the check reads the only project the API key can see.
+          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID || vars.NEON_PROJECT_ID }}
+          # Optional overrides: projected monthly dollars that alert, and the 24-hour transfer jump in GB.
+          # This workflow has no path to the database, so it uses these (default: the product
+          # defaults). Agents read the installation's cost_alerts from the database
+          # (get_installation_settings); keep the two equal when you change either.
+          APPLYGO_COST_THRESHOLDS: ${{ vars.APPLYGO_COST_THRESHOLDS || '20,30,40' }}
+          APPLYGO_COST_SPIKE_GB: ${{ vars.APPLYGO_COST_SPIKE_GB || '15' }}
+        run: node scripts/cost/neon-cost-check.mjs --state .applygo-cost/state.json
+
+      - name: Save this reading
+        if: always() && steps.setup.outputs.ready == 'true' && hashFiles('.applygo-cost/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .applygo-cost
+          key: applygo-cost-state-${{ github.run_id }}-${{ github.run_attempt }}

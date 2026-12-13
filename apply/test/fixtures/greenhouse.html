@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fictional Greenhouse-style application</title>
+<style>body{font:14px sans-serif;margin:24px}.field{margin:10px 0}.select__control{display:inline-block;border:1px solid #999;padding:2px}[role=listbox]{border:1px solid #333;background:#fff}[role=option]{padding:3px;cursor:pointer}.hp{position:absolute;left:-9999px;top:0}</style>
+</head><body>
+<!-- Structure modeled on a Greenhouse embed form. All content is fictional. -->
+<h1>Example Corp: Research Engineer</h1>
+<div id="form-step">
+<form id="application-form" onsubmit="return false">
+ <div class="field"><label for="first_name">First Name*</label><input id="first_name" name="first_name" type="text" aria-required="true"></div>
+ <div class="field"><label for="last_name">Last Name*</label><input id="last_name" name="last_name" type="text" aria-required="true"></div>
+ <div class="field"><label for="email">Email*</label><input id="email" name="email" type="text" aria-required="true"></div>
+ <div class="field"><label for="country">Country*</label><div class="select__control"><input id="country" role="combobox" aria-required="true" data-options='["Canada","United Kingdom","United States"]'><div class="select__single-value"></div></div></div>
+ <div class="field"><label for="candidate-location">Location (City)*</label><div class="select__control"><input id="candidate-location" role="combobox" aria-required="true" data-search data-options='["Springfield, Illinois, United States","Springfield, Oregon, United States","Salem, Oregon, United States"]'><div class="select__single-value"></div></div></div>
+ <div class="field"><label for="phone">Phone*</label><input id="phone" name="phone" type="tel" aria-required="true"></div>
+ <div class="field"><label for="resume">Resume/CV</label><input id="resume" name="resume" type="file"></div>
+ <div class="field"><label for="question_1001">LinkedIn Profile</label><input id="question_1001" name="question_1001" type="text"></div>
+ <div class="hp" aria-hidden="true"><label for="hp_website">Website confirm</label><input id="hp_website" name="hp_website" type="text" tabindex="-1" autocomplete="off"></div>
+ <div class="field"><label for="question_1002">Website</label><input id="question_1002" name="question_1002" type="text"></div>
+ <div class="field"><label for="question_1003">Why are you interested in Example Corp?*</label><textarea id="question_1003" name="question_1003" aria-required="true"></textarea></div>
+ <div class="field"><label for="question_1004">Will you now or in the future require visa sponsorship?*</label><div class="select__control"><input id="question_1004" role="combobox" aria-required="true" data-options='["Yes","No"]'><div class="select__single-value"></div></div></div>
+ <div class="field"><label for="question_1005">Are you legally authorized to work in the United States?*</label><select id="question_1005" name="question_1005" aria-required="true"><option value="">Select...</option><option value="1">Yes</option><option value="0">No</option></select></div>
+ <!-- New-style board education block: searchable combos and number inputs labelled only by aria-label. -->
+ <h3>Education</h3>
+ <div class="education">
+  <div class="field"><label for="school--0">School*</label><div class="select__control"><input id="school--0" role="combobox" aria-required="true" data-options='["Example Technical College","Example State University","Sample City University"]'><div class="select__single-value"></div></div></div>
+  <div class="field"><label for="degree--0">Degree*</label><div class="select__control"><input id="degree--0" role="combobox" aria-required="true" data-options='["Associate&#39;s Degree","Bachelor&#39;s Degree","Master&#39;s Degree","Doctor of Philosophy (Ph.D.)"]'><div class="select__single-value"></div></div></div>
+  <div class="field"><label for="discipline--0">Discipline</label><div class="select__control"><input id="discipline--0" role="combobox" data-options='["Biology","Computer Science","Mathematics"]'><div class="select__single-value"></div></div></div>
+  <div class="field"><input type="number" id="start-year--0" aria-label="Start date year" aria-required="true"></div>
+  <div class="field"><input type="number" id="end-year--0" aria-label="End date year"></div>
+ </div>
+ <h3>Voluntary Self-Identification</h3>
+ <fieldset class="field"><legend>Gender</legend>
+  <input type="radio" id="g1" name="job_application[gender]" value="1"><label for="g1">Male</label>
+  <input type="radio" id="g2" name="job_application[gender]" value="2"><label for="g2">Female</label>
+  <input type="radio" id="g3" name="job_application[gender]" value="3"><label for="g3">Decline To Self Identify</label>
+ </fieldset>
+ <fieldset class="field"><legend>Are you Hispanic/Latino?*</legend>
+  <input type="radio" id="h1" name="job_application[hispanic_ethnicity]" value="Yes" required><label for="h1">Yes</label>
+  <input type="radio" id="h2" name="job_application[hispanic_ethnicity]" value="No" required><label for="h2">No</label>
+ </fieldset>
+ <div class="field"><label for="veteran_status">Veteran Status</label><select id="veteran_status" name="job_application[veteran_status]"><option value="">Please select</option><option value="1">I am a protected veteran</option><option value="2">I am not a protected veteran</option><option value="3">I don't wish to answer</option></select></div>
+ <fieldset class="field"><legend>Disability Status</legend>
+  <input type="radio" id="d1" name="job_application[disability_status]" value="1"><label for="d1">Yes, I have a disability</label>
+  <input type="radio" id="d2" name="job_application[disability_status]" value="2"><label for="d2">No, I do not have a disability</label>
+  <input type="radio" id="d3" name="job_application[disability_status]" value="3"><label for="d3">I do not want to answer</label>
+ </fieldset>
+ <div id="captcha-slot"></div>
+ <button type="button" id="submit_app">Submit application</button>
+</form>
+</div>
+<div id="code-step" style="display:none">
+ <p>A verification code was sent to your email. Enter the code to confirm your application.</p>
+ <div id="boxes"></div>
+ <button type="button" id="submit_code">Submit</button>
+ <p id="code-error"></p>
+</div>
+<div id="done" style="display:none"><h2>Thank you for applying.</h2></div>
+<script src="combo.js"></script>
+<script>
+ if(new URLSearchParams(location.search).get('captcha')){
+  const f=document.createElement('iframe');f.src='/recaptcha/api2/anchor?k=fixture';f.width='304';f.height='78';f.title='reCAPTCHA';
+  const w=document.createElement('div');w.className='g-recaptcha';w.appendChild(f);document.getElementById('captcha-slot').appendChild(w);
+ }
+ if(new URLSearchParams(location.search).get('human'))document.getElementById('captcha-slot').insertAdjacentHTML('beforebegin','<div class="field"><label for="question_robot">Are you a robot? Type no to continue*</label><input id="question_robot" name="question_robot" type="text" aria-required="true"></div>');
+ for(let i=0;i<8;i++){const b=document.createElement('input');b.maxLength=1;b.type='text';b.className='code-box';b.id='code_'+i;document.getElementById('boxes').appendChild(b);}
+ document.getElementById('submit_app').onclick=async()=>{
+  await recordSubmission('greenhouse-form');
+  document.getElementById('form-step').style.display='none';document.getElementById('code-step').style.display='block';
+ };
+ document.getElementById('submit_code').onclick=async()=>{
+  const code=[...document.querySelectorAll('.code-box')].map(b=>b.value).join('');
+  if(code==='FX12CD34'){await fetch('/record/greenhouse-code',{method:'POST',body:JSON.stringify({ok:true})});document.getElementById('code-step').style.display='none';document.getElementById('done').style.display='block';}
+  else document.getElementById('code-error').textContent='That code is not valid.';
+ };
+</script>
+</body></html>

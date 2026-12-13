@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fictional Workday-style application</title>
+<style>body{font:14px sans-serif;margin:24px}[data-automation-id^="formField-"]{margin:10px 0}[role=listbox]{position:absolute;background:#fff;border:1px solid #333;list-style:none;padding:0;margin:0;z-index:10}[role=option]{padding:4px 8px;cursor:pointer}</style>
+</head><body>
+<!-- Structure modeled on Workday data-automation-id conventions. All content is fictional. -->
+<div id="app"></div>
+<script>
+const S=JSON.parse(sessionStorage.getItem('wd')||'{}');const save=()=>sessionStorage.setItem('wd',JSON.stringify(S));
+S.answers=S.answers||{};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const text=(id,label,req)=>`<div data-automation-id="formField-${id}"><label for="${id}">${label}${req?'*':''}</label><input type="text" id="${id}" ${req?'aria-required="true"':''}></div>`;
+const area=(id,label,req)=>`<div data-automation-id="formField-${id}"><label for="${id}">${label}${req?'*':''}</label><textarea id="${id}" ${req?'aria-required="true"':''}></textarea></div>`;
+const list=(id,label,opts,req,pre)=>`<div data-automation-id="formField-${id}"><label>${label}${req?'*':''}</label><button type="button" id="${id}" aria-haspopup="listbox" aria-expanded="false" data-opts='${esc(JSON.stringify(opts))}' data-req="${req?1:0}">${pre||'Select One'}</button></div>`;
+const radios=(fid,label,opts)=>`<div data-automation-id="formField-${fid}"><fieldset><legend>${label}*</legend>${opts.map((o,i)=>`<input type="radio" name="${fid}" id="${fid}-${i}" value="${esc(o)}"><label for="${fid}-${i}">${o}</label>`).join('')}</fieldset></div>`;
+const checks=(fid,label,opts)=>`<div data-automation-id="formField-${fid}"><fieldset><legend>${label}*</legend>${opts.map((o,i)=>`<div><input type="checkbox" id="${fid}-${i}" value="${esc(o)}"><label for="${fid}-${i}">${o}</label></div>`).join('')}</fieldset></div>`;
+const footer=(label='Save and Continue')=>`<div data-automation-id="errorArea"></div><button type="button" data-automation-id="pageFooterNextButton">${label}</button>`;
+
+const pages={
+ MyInfo:()=>`<div data-automation-id="applyFlowMyInfoPage"><h2>My Information</h2>
+  <div data-automation-id="formField-source"><label>How Did You Hear About Us?*</label><input type="text" id="source-input" placeholder="Search"><div id="source-picked"></div></div>
+  ${radios('candidateIsPreviousWorker','Have you previously worked for Example Corp?',['Yes','No'])}
+  ${list('country--country','Country',['Canada','United States of America'],true,'United States of America')}
+  ${text('name--legalName--firstName','Given Name(s)',true)}${text('name--legalName--lastName','Family Name',true)}
+  ${text('address--addressLine1','Address Line 1',true)}${text('address--city','City',true)}
+  ${list('address--countryRegion','State',['Oregon','Washington'],true)}${text('address--postalCode','Postal Code',true)}
+  ${list('phoneNumber--phoneType','Phone Device Type',['Home','Mobile'],true)}${text('phoneNumber--phoneNumber','Phone Number',true)}
+  ${footer()}</div>`,
+ MyExp:()=>`<div data-automation-id="applyFlowMyExpPage"><h2>My Experience</h2>
+  <div data-automation-id="formField-resume"><label for="resume-file">Resume/CV</label><input type="file" id="resume-file"></div>
+  ${text('socialNetworkAccounts--linkedInAccount','LinkedIn',false)}
+  <h3>Work Experience 1</h3>
+  ${text('workExperience-1--jobTitle','Job Title',true)}${text('workExperience-1--companyName','Company',true)}${text('workExperience-1--location','Location',false)}
+  <div data-automation-id="formField-currentlyWorkHere"><input type="checkbox" id="workExperience-1--currentlyWorkHere"><label for="workExperience-1--currentlyWorkHere">I currently work here</label></div>
+  <div data-automation-id="formField-startDate"><label>From*</label><input type="text" id="workExperience-1--startDate-dateSectionMonth-input" data-automation-id="dateSectionMonth-input"></div>
+  ${area('workExperience-1--roleDescription','Role Description',false)}
+  <h3>Education 1</h3>
+  ${text('education-1--schoolName','School or University',true)}
+  ${list('education-1--degree','Degree',["High School Diploma","Bachelor's Degree","Master's Degree"],true)}
+  ${footer()}</div>`,
+ Questions:()=>`<div data-automation-id="applyFlowPrimaryQuestionsPage"><h2>Application Questions</h2>
+  ${list('q-sponsor','Will you now or in the future require sponsorship to work in the United States?',['Yes','No'],true)}
+  ${list('q-auth','Are you legally authorized to work in the United States?',['Yes','No'],true)}
+  ${list('q-relative','Do you have any relatives currently employed by Example Corp?',['Yes','No'],true)}
+  ${text('q-salary','What are your salary expectations?',true)}
+  ${area('q-why','Why are you interested in this role?',true)}
+  ${footer()}</div>`,
+ Disclosures:()=>`<div data-automation-id="applyFlowVoluntaryDisclosuresPage"><h2>Voluntary Disclosures</h2>
+  ${list('q-gender','Gender',['Male','Female','I do not wish to answer'],true)}
+  ${list('q-hispanic','Are you Hispanic or Latino?',['Yes','No'],true)}
+  ${checks('ethnicityMulti','Race (select all that apply)',['Asian','Black or African American','White'])}
+  ${list('q-veteran','Veteran Status',['I am a protected veteran','I am not a protected veteran','I do not wish to self-identify'],true)}
+  <div data-automation-id="formField-termsAndConditions"><input type="checkbox" id="terms"><label for="terms">I consent to the terms and conditions*</label></div>
+  ${footer()}</div>`,
+ SelfIdentify:()=>`<div data-automation-id="applyFlowSelfIdentifyPage"><h2>Self Identify</h2>
+  <div data-automation-id="formField-name"><label for="si-name">Name*</label><input type="text" id="si-name"></div>
+  <div data-automation-id="formField-dateSignedOn"><label>Date*</label><input type="text" id="si-date" data-automation-id="dateSectionMonth-input"></div>
+  ${checks('disabilityStatus','Disability Status',['Yes, I have a disability (or previously had a disability)','No, I do not have a disability and have not had one in the past','I do not want to answer'])}
+  ${footer()}</div>`,
+ Review:()=>`<div data-automation-id="applyFlowReviewPage"><h2>Review</h2><p>Review your application.</p>${footer('Submit')}</div>`,
+ Done:()=>`<h2>Application Submitted</h2><p>Thank you for applying to Example Corp.</p>`
+};
+const order=['MyInfo','MyExp','Questions','Disclosures','SelfIdentify','Review'];
+
+function closeList(){document.querySelectorAll('[role=listbox]').forEach(x=>x.remove());document.querySelectorAll('[aria-haspopup=listbox]').forEach(b=>b.setAttribute('aria-expanded','false'));}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[aria-haspopup=listbox]');
+ if(b){closeList();const ul=document.createElement('ul');ul.setAttribute('role','listbox');JSON.parse(b.dataset.opts).forEach(o=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=o;li.onclick=ev=>{ev.stopPropagation();b.textContent=o;closeList();};ul.appendChild(li);});const r=b.getBoundingClientRect();ul.style.left=r.left+'px';ul.style.top=(r.bottom+scrollY)+'px';document.body.appendChild(ul);b.setAttribute('aria-expanded','true');return;}
+ if(!e.target.closest('[role=listbox]'))closeList();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeList();});
+
+function bindSource(){
+ const inp=document.getElementById('source-input');if(!inp)return;
+ inp.onclick=()=>{if(document.getElementById('src-menu'))return;const m=document.createElement('div');m.id='src-menu';['Job Board','Company Website','Other'].forEach(o=>{const d=document.createElement('div');d.setAttribute('data-automation-id','promptOption');d.textContent=o;d.onclick=()=>{document.getElementById('source-picked').innerHTML=`<span data-automation-id="selectedItem">${o}</span>`;m.remove();};m.appendChild(d);});inp.after(m);};
+}
+
+function collect(){
+ const out={};
+ app.querySelectorAll('input,textarea').forEach(e=>{if(e.type==='file'){out[e.id]=e.files.length?'uploaded':'';return;}if(e.type==='radio'||e.type==='checkbox'){if(e.checked)out[e.name||e.id]=[].concat(out[e.name||e.id]||[],e.value).join('|');return;}if(e.id)out[e.id]=e.value;});
+ app.querySelectorAll('button[aria-haspopup=listbox]').forEach(b=>out[b.id]=b.textContent);
+ const src=app.querySelector('[data-automation-id=selectedItem]');if(src)out.source=src.textContent;
+ return out;
+}
+function validate(){
+ const errs=[];
+ app.querySelectorAll('[aria-required=true]').forEach(e=>{if(!e.value)errs.push(e.id);});
+ app.querySelectorAll('button[data-req="1"]').forEach(b=>{if(b.textContent==='Select One')errs.push(b.id);});
+ app.querySelectorAll('fieldset').forEach(f=>{if(!f.querySelector('input:checked'))errs.push(f.closest('[data-automation-id]').getAttribute('data-automation-id'));});
+ if(document.getElementById('terms')&&!document.getElementById('terms').checked)errs.push('terms');
+ if(document.getElementById('source-input')&&!app.querySelector('[data-automation-id=selectedItem]'))errs.push('source');
+ if(document.getElementById('si-name')&&!document.getElementById('si-name').value)errs.push('si-name');
+ return errs;
+}
+function flow(name){
+ app.innerHTML=pages[name]();bindSource();
+ const btn=app.querySelector('[data-automation-id=pageFooterNextButton]');
+ if(btn)btn.onclick=async()=>{
+  if(name==='Review'){S.submitted=true;save();await fetch('/record/workday-submit',{method:'POST',body:JSON.stringify(S.answers)});flow('Done');return;}
+  const errs=validate();
+  if(errs.length){app.querySelector('[data-automation-id=errorArea]').innerHTML=`<div data-automation-id="errorMessage">Errors found: ${errs.join(', ')}</div>`;return;}
+  S.answers[name]=collect();save();
+  flow(order[order.indexOf(name)+1]);
+ };
+}
+function screen(name){
+ if(name==='start')app.innerHTML=`<h1>Research Engineer</h1><p>Example Corp</p><a href="#" data-automation-id="adventureButton">Apply</a>`;
+ if(name==='choice')app.innerHTML=`<h2>Start Your Application</h2><a href="#" data-automation-id="applyManually">Apply Manually</a>`;
+ if(name==='create')app.innerHTML=`<h2>Create Account</h2><label>Email Address*<input data-automation-id="email" type="text"></label><label>Password*<input data-automation-id="password" type="password"></label><label>Verify New Password*<input data-automation-id="verifyPassword" type="password"></label><label><input type="checkbox" data-automation-id="createAccountCheckbox"> I agree</label><button type="button" data-automation-id="createAccountSubmitButton">Create Account</button><button type="button" data-automation-id="signInLink">Sign In</button>`;
+ if(name==='signin')app.innerHTML=`<h2>Sign In</h2><p id="msg">${S.msg||''}</p><label>Email Address*<input data-automation-id="email" type="text"></label><label>Password*<input data-automation-id="password" type="password"></label><button type="button" data-automation-id="signInSubmitButton">Sign In</button>`;
+ const q=s=>app.querySelector(`[data-automation-id="${s}"]`);
+ if(q('adventureButton'))q('adventureButton').onclick=e=>{e.preventDefault();screen('choice');};
+ if(q('applyManually'))q('applyManually').onclick=e=>{e.preventDefault();screen(S.account?'signin':'create');};
+ if(q('signInLink'))q('signInLink').onclick=()=>screen('signin');
+ if(q('createAccountSubmitButton'))q('createAccountSubmitButton').onclick=()=>{
+  const pw=q('password').value;if(!pw||pw!==q('verifyPassword').value||!q('createAccountCheckbox').checked)return;
+  S.account={email:q('email').value,pwlen:pw.length,pw};S.verified=false;S.msg='';save();screen('signin');
+ };
+ if(q('signInSubmitButton'))q('signInSubmitButton').onclick=()=>{
+  if(!S.account||q('email').value!==S.account.email||q('password').value!==S.account.pw){S.msg='Invalid email or password.';save();screen('signin');return;}
+  if(!S.verified){S.msg='Please verify your account. A verification email has been sent to your email address.';save();screen('signin');return;}
+  S.msg='';save();flow('MyInfo');
+ };
+}
+screen('start');
+</script>
+</body></html>

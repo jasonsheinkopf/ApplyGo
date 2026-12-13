@@ -1,0 +1,127 @@
+name: Deploy Neon functions (owner only)
+
+# Owner-gated deploy of the ApplyGo Neon Functions (Node.js 24) built from
+# neon/functions/src/. Dispatch-only: nothing deploys on push.
+# Runbook: docs/development/deploy-functions.md
+#
+# Deploys to the branch named by NEON_BRANCH (default main) of the project in the
+# repository variable NEON_PROJECT_ID, using the repository secret NEON_API_KEY. Deploying a
+# function does not move any client: on an installation still moving off the retired
+# Supabase backend, agents, the dashboard and the sweep keep using it until their settings
+# are switched (see the runbook).
+#
+# githubrelay trusts exactly one repository: the one this workflow runs in. Its name and
+# numeric repository/owner IDs come from the GitHub context below, so nobody types them and a
+# fork's deploy trusts only that fork.
+#
+# The hydrator's schedule trigger (hourly at :17 UTC, TRIGGER_CRON in neon/functions/deploy.mjs)
+# is only touched through the hydrator_trigger input. Enabling it requires
+# confirm_supabase_cron_stopped=true and a run from main, because the Neon trigger and the
+# Supabase pg_cron job must never run at the same time.
+on:
+  workflow_dispatch:
+    inputs:
+      function:
+        description: Neon function to deploy
+        type: choice
+        options: [all, applygomcp, dashboardapi, githubrelay, atshydrator, none]
+        default: all
+        required: true
+      hydrator_trigger:
+        description: Hydrator schedule trigger (17 * * * *, hourly). Leave at none unless cutting over.
+        type: choice
+        options: [none, enable, disable]
+        default: none
+        required: true
+      confirm_supabase_cron_stopped:
+        description: Required to enable the trigger. The Supabase career-ats-hydrator pg_cron job is unscheduled.
+        type: boolean
+        default: false
+      runtime_mode:
+        description: neon serves career data; frozen answers 503 to career calls (writer freeze)
+        type: choice
+        options: [neon, frozen]
+        default: neon
+      smoke_person_id:
+        description: Person for the read-only MCP smoke reads. Shown on the run page; leave empty to use the APPLYGO_SMOKE_PERSON_ID secret, else the database's default person (none skips them)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write # relay smoke: a real GitHub OIDC token must be refused (wrong workflow)
+
+concurrency:
+  group: deploy-neon-functions
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: neon-functions
+    timeout-minutes: 30
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+      NEON_BRANCH: ${{ vars.NEON_BRANCH || 'main' }}
+      APPLYGO_DATABASE_NAME: ${{ vars.APPLYGO_NEON_DATABASE_NAME || 'applygo_production' }}
+      APPLYGO_NEON_DATABASE_ROLE: ${{ vars.APPLYGO_NEON_DATABASE_ROLE || 'applygo_runtime' }}
+      APPLYGO_NEON_DATABASE_URL: ${{ secrets.APPLYGO_NEON_DATABASE_URL }}
+      APPLYGO_NEON_INTERNAL_TOKEN: ${{ secrets.APPLYGO_NEON_INTERNAL_TOKEN }}
+      APPLYGO_HYDRATOR_TOKEN: ${{ secrets.APPLYGO_HYDRATOR_TOKEN }}
+      APPLYGO_PARALLEL_SEARCH_URL: ${{ vars.APPLYGO_PARALLEL_SEARCH_URL }}
+      APPLYGO_PARALLEL_API_KEY: ${{ secrets.APPLYGO_PARALLEL_API_KEY }}
+      APPLYGO_RUNTIME_MODE: ${{ inputs.runtime_mode || 'neon' }}
+      SELECTED_FUNCTION: ${{ inputs.function || 'all' }}
+      HYDRATOR_TRIGGER: ${{ inputs.hydrator_trigger || 'none' }}
+      CONFIRM_CRON_STOPPED: ${{ inputs.confirm_supabase_cron_stopped || false }}
+      # Optional override. Empty: smoke.mjs reads the installation's default person from the
+      # database (career.default_person_id()) and never prints it.
+      SMOKE_PERSON_ID: ${{ inputs.smoke_person_id || secrets.APPLYGO_SMOKE_PERSON_ID }}
+      # The relay's trusted repository (see the header).
+      APPLYGO_GITHUB_REPOSITORY: ${{ github.repository }}
+      APPLYGO_GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+      APPLYGO_GITHUB_OWNER: ${{ github.repository_owner }}
+      APPLYGO_GITHUB_OWNER_ID: ${{ github.repository_owner_id }}
+    steps:
+      - name: Require credentials and a safe trigger request
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          if [[ -z "${NEON_API_KEY:-}" ]]; then
+            echo '::error title=Missing secret::Repository secret NEON_API_KEY is not set. See docs/development/deploy-functions.md.'
+            missing=1
+          fi
+          if [[ -z "${NEON_PROJECT_ID:-}" ]]; then
+            echo '::notice title=NEON_PROJECT_ID not set::Using the only project NEON_API_KEY can see; the deploy fails if it sees more than one.'
+          fi
+          if [[ "$HYDRATOR_TRIGGER" == "enable" ]]; then
+            if [[ "$CONFIRM_CRON_STOPPED" != "true" ]]; then
+              echo '::error title=Trigger refused::Enabling the Neon hydrator trigger requires confirm_supabase_cron_stopped=true after the Supabase career-ats-hydrator pg_cron job is unscheduled.'
+              missing=1
+            fi
+            if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+              echo '::error title=Trigger refused::Enable the production hydrator trigger only from main.'
+              missing=1
+            fi
+          fi
+          exit "$missing"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install build dependencies
+        run: npm ci --prefix neon --no-audit --no-fund
+
+      - name: Test the Neon function bundles
+        run: npm run test:functions --prefix neon
+
+      - name: Deploy functions and apply the trigger request
+        run: node neon/functions/deploy.mjs --functions "$SELECTED_FUNCTION" --hydrator-trigger "$HYDRATOR_TRIGGER" --result neon/.functions/deploy-result.json
+
+      - name: Smoke check (reads only)
+        run: node neon/functions/smoke.mjs --result neon/.functions/deploy-result.json --person "$SMOKE_PERSON_ID"

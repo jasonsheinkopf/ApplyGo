@@ -1,0 +1,4 @@
+{
+ "example-fde": {"base": "eng", "headline": "Forward Deployed Engineer", "lead": ["In the field with customers", "Installed and debugged sensor kits with customer engineering teams, then shipped the fixes."], "keep_highlights": 4},
+ "example-trainer": {"base": "teach", "headline": "Technical Trainer, Python", "lead": ["Workshops", "Taught evening Python workshops for six years."]}
+}

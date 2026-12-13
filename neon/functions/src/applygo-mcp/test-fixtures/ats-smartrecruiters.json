@@ -1,0 +1,165 @@
+{
+ "_note": "Recorded from the public SmartRecruiters API (Axiado, 2026-10-18), trimmed; section text shortened and the second posting synthesized.",
+ "tenant_key": "Axiado",
+ "listing": {
+  "offset": 0,
+  "limit": 100,
+  "totalFound": 2,
+  "content": [
+   {
+    "id": "744000155926704",
+    "name": "Senior System Level Verification Engineer",
+    "uuid": "8d31e2b3-bde4-4caf-b0c1-4d76eeeb6c81",
+    "jobAdId": "aa48a005-6e57-4529-acaa-8019c827b758",
+    "refNumber": "REF239Z",
+    "company": {
+     "identifier": "Axiado",
+     "name": "Axiado"
+    },
+    "releasedDate": "2026-10-16T07:36:51.347Z",
+    "location": {
+     "city": "Hyderabad",
+     "region": "TS",
+     "country": "in",
+     "remote": false,
+     "hybrid": false,
+     "latitude": "17.406498",
+     "longitude": "78.47724389999999",
+     "fullLocation": "Hyderabad, TS, India"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "ref": "https://api.smartrecruiters.com/v1/companies/Axiado/postings/744000155926704"
+   },
+   {
+    "id": "744000100000002",
+    "name": "Firmware Engineer",
+    "uuid": "00000000-0000-0000-0000-000000000002",
+    "jobAdId": "aa48a005-6e57-4529-acaa-8019c827b758",
+    "refNumber": "REF239Z",
+    "company": {
+     "identifier": "Axiado",
+     "name": "Axiado"
+    },
+    "releasedDate": "2026-10-16T07:36:51.347Z",
+    "location": {
+     "city": "Hyderabad",
+     "region": "TS",
+     "country": "in",
+     "remote": false,
+     "hybrid": false,
+     "latitude": "17.406498",
+     "longitude": "78.47724389999999",
+     "fullLocation": "Hyderabad, TS, India"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "ref": "https://api.smartrecruiters.com/v1/companies/Axiado/postings/744000100000002"
+   }
+  ]
+ },
+ "details": {
+  "744000155926704": {
+   "id": "744000155926704",
+   "name": "Senior System Level Verification Engineer",
+   "uuid": "8d31e2b3-bde4-4caf-b0c1-4d76eeeb6c81",
+   "jobAdId": "aa48a005-6e57-4529-acaa-8019c827b758",
+   "refNumber": "REF239Z",
+   "company": {
+    "name": "Axiado",
+    "identifier": "Axiado"
+   },
+   "releasedDate": "2026-10-16T07:36:51.347Z",
+   "location": {
+    "city": "Hyderabad",
+    "region": "TS",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "17.406498",
+    "longitude": "78.47724389999999",
+    "fullLocation": "Hyderabad, TS, India"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "active": true,
+   "postingUrl": "https://jobs.smartrecruiters.com/Axiado/744000155926704-senior-system-level-verification-engineer",
+   "applyUrl": "https://jobs.smartrecruiters.com/Axiado/744000155926704-senior-system-level-verification-engineer?oga=true",
+   "jobAd": {
+    "sections": {
+     "companyDescription": {
+      "title": "Company Description",
+      "text": "<p>Axiado builds hardware security processors.</p>"
+     },
+     "jobDescription": {
+      "title": "Job Description",
+      "text": "<p>Own <b>system-level verification</b> of SoC platforms.</p>"
+     },
+     "qualifications": {
+      "title": "Qualifications",
+      "text": "<p><ul><li>BS in EE</li><li>5+ years verification</li></ul></p>"
+     },
+     "additionalInformation": {
+      "title": "Additional Information",
+      "text": "<p>Hybrid in San Jose.</p>"
+     }
+    }
+   }
+  },
+  "744000100000002": {
+   "id": "744000100000002",
+   "name": "Firmware Engineer",
+   "uuid": "00000000-0000-0000-0000-000000000002",
+   "jobAdId": "aa48a005-6e57-4529-acaa-8019c827b758",
+   "refNumber": "REF239Z",
+   "company": {
+    "name": "Axiado",
+    "identifier": "Axiado"
+   },
+   "releasedDate": "2026-10-16T07:36:51.347Z",
+   "location": {
+    "city": "Hyderabad",
+    "region": "TS",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "17.406498",
+    "longitude": "78.47724389999999",
+    "fullLocation": "Hyderabad, TS, India"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "active": true,
+   "postingUrl": "https://jobs.smartrecruiters.com/Axiado/744000100000002-senior-system-level-verification-engineer",
+   "applyUrl": "https://jobs.smartrecruiters.com/Axiado/744000100000002-senior-system-level-verification-engineer?oga=true",
+   "jobAd": {
+    "sections": {
+     "companyDescription": {
+      "title": "Company Description",
+      "text": "<p>Axiado builds hardware security processors.</p>"
+     },
+     "jobDescription": {
+      "title": "Job Description",
+      "text": "<p>Write <i>firmware</i> for secure boot.</p>"
+     },
+     "qualifications": {
+      "title": "Qualifications",
+      "text": "<p><ul><li>BS in EE</li><li>5+ years verification</li></ul></p>"
+     },
+     "additionalInformation": {
+      "title": "Additional Information",
+      "text": "<p>Hybrid in San Jose.</p>"
+     }
+    }
+   }
+  }
+ }
+}

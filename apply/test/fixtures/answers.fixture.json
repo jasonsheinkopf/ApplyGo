@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "identity": {
+    "first_name": "Avery",
+    "last_name": "Quill",
+    "email": "avery.quill@example.test",
+    "phone": "+1 555-010-0123",
+    "phone_type": "Mobile"
+  },
+  "address": {
+    "line1": "100 Example Street",
+    "city": "Springfield",
+    "region": "Oregon",
+    "postal_code": "97000",
+    "country": "United States of America",
+    "country_short": "United States"
+  },
+  "location_display": "Springfield, OR",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/example-avery",
+    "github": "https://github.com/example-avery",
+    "website": "https://avery.example.test"
+  },
+  "current_employer": "Example Labs",
+  "work_authorization": {
+    "authorized_us": true,
+    "requires_sponsorship": false,
+    "us_citizen": true,
+    "us_person": true,
+    "other_citizenship": false,
+    "citizenships": ["United States"]
+  },
+  "eligibility": {"over_18": true, "currently_enrolled": false, "security_clearance": false},
+  "conflicts": {
+    "related_to_employee": false,
+    "previously_employed": false,
+    "previously_applied": false,
+    "restrictive_agreement": false,
+    "government_official": false,
+    "outside_business": false,
+    "ip_to_disclose": false
+  },
+  "preferences": {
+    "willing_to_relocate": true,
+    "willing_to_travel": true,
+    "onsite_ok": true,
+    "salary_expectation": "Open to discussing a competitive range",
+    "start_date": "Two weeks after an offer",
+    "background_check_consent": true,
+    "how_did_you_hear": "Company Website",
+    "highest_education": "Master"
+  },
+  "consents": {"accept_application_terms": true, "ai_tools_policy": true},
+  "demographics": {
+    "decline_first": true,
+    "fallbacks": {
+      "hispanic_latino": "No",
+      "race": ["Asian"],
+      "veteran": ["I am not a protected veteran", "I am not a veteran"],
+      "gender": null,
+      "disability": null
+    }
+  },
+  "experience": [
+    {"title": "Research Engineer", "company": "Example Labs", "location": "Springfield, OR", "start": "2022-03", "current": true,
+     "description": "Fictional fixture description of applied machine learning work."}
+  ],
+  "education": [
+    {"school": "Example State University", "degree": "Master's Degree", "degree_level": "Master", "field_of_study": "Computer Science", "start_year": 2018, "end_year": 2020}
+  ],
+  "text_answers": {},
+  "style": {"forbidden_substrings": ["--"]}
+}

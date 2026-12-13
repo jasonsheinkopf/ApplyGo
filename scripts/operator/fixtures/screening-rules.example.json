@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "label": "Fictional example pack for alex (tests and documentation only)",
+ "preferred_days": 14,
+ "tags": [
+  {"field": "location", "pattern": "Elmstead|Fernhollow", "text": "near home"}
+ ],
+ "rules": [
+  {
+   "id": "freshness",
+   "builtin": "freshness",
+   "max_age_days": 60,
+   "reason": "Freshness: published {age} days ago, beyond the 60-day cap ({title} at {company})."
+  },
+  {
+   "id": "geography",
+   "builtin": "geography",
+   "allow": ["Northwind Valley|\\bNWV\\b|Elmstead|Fernhollow|Quillbrook"],
+   "wide": "^\\s*(United States|USA|US)\\s*$|^$|\\bremote\\b(?!\\s*[-–(,:]\\s*(?!US\\b|USA\\b|United States|Northwind)[a-z]{2})",
+   "wide_flags": "i",
+   "wide_none": "\\b(Southmarch|Eastreach)\\b",
+   "non_us": "\\b(Freedonia|Sylvania|Ruritania|Genovia)\\b",
+   "split": "\\s*(?:;|\\||\\s+or\\s+)\\s*",
+   "reason": "Geography: {location}; the example policy allows Northwind Valley or US-wide remote."
+  },
+  {
+   "id": "intern",
+   "action": "light_screen",
+   "reason": "Role family: internship.",
+   "when": {"title_any": "\\bIntern\\b|Internship"}
+  },
+  {
+   "id": "manager",
+   "action": "hard_filter",
+   "reason": "Explicit negative: people-management role.",
+   "when": {"title_any": "\\b(Director|Head of|VP|Vice President|Engineering Manager)\\b"}
+  },
+  {
+   "id": "staff_title",
+   "action": "light_screen",
+   "reason": "Seniority: staff or principal level.",
+   "when": {"title_any": "\\b(Staff|Principal|Distinguished)\\b"}
+  },
+  {
+   "id": "max_5_years",
+   "builtin": "experience_years",
+   "min_years": 6,
+   "soft_context": "preferred|nice to have|bonus",
+   "reason": "Experience: posting requires {years}+ years (\"{match}\"); the example policy maximum is 5 years."
+  },
+  {
+   "id": "senior_reach",
+   "action": "light_screen",
+   "reason": "Seniority: Senior-titled role without a stated bar of 5 years or less.",
+   "when": {"title_any": "\\b(Senior|Sr\\.?)\\b", "desc_none": "\\b[0-5]\\s*\\+?\\s*(?:-\\s*\\d\\s*)?years?"}
+  },
+  {
+   "id": "teach",
+   "action": "review",
+   "tag": "teach",
+   "when": {"title_any": "\\b(instructor|educator|curriculum|developer advocate)\\b"}
+  },
+  {
+   "id": "neg_sales",
+   "action": "light_screen",
+   "reason": "Role family: direct sales.",
+   "when": {"title_any": "\\b(inside|outside|field) sales\\b|\\baccount executive\\b|\\bsales representative\\b", "title_none": "\\bsoftware\\b"}
+  },
+  {
+   "id": "neg_hardware",
+   "action": "light_screen",
+   "reason": "Role family: hardware or mechanical design.",
+   "when": {"title_any": {"pattern": "\\b(Mechanical|RF|FPGA|ASIC|Avionics)\\b", "flags": ""}, "title_none": "\\b(software|AI|ML)\\b"}
+  },
+  {
+   "id": "ai_eng",
+   "action": "review",
+   "tag": "ai",
+   "when": [
+    {"title_all": ["\\b(AI|ML|machine learning|LLM)\\b", "\\b(engineer|developer|scientist)\\b"], "title_none": "\\b(annotator|tutor)\\b"}
+   ]
+  },
+  {
+   "id": "platform",
+   "action": "review",
+   "tag": "platform",
+   "when": {"title_any": "\\b(platform|infrastructure|data) engineer\\b"}
+  },
+  {
+   "id": "keep",
+   "action": "review",
+   "tag": "keep",
+   "when": {"title_any": "solutions engineer|forward.?deployed|applied"}
+  }
+ ],
+ "default": {
+  "action": "light_screen",
+  "reason": "Role family: not one of the example target lanes (applied AI, platform, teaching)."
+ }
+}

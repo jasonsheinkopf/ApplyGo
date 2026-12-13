@@ -1,0 +1,225 @@
+{
+ "workday": {
+  "_note": "Recorded 2026-10-10 from the public Workday CXS board nvidia.wd5/NVIDIAExternalCareerSite; trimmed to three postings (total rewritten from 2000 to 3) with shortened descriptions. Illustrative test data only.",
+  "tenant_key": "nvidia.wd5/NVIDIAExternalCareerSite",
+  "listing": {
+   "total": 3,
+   "jobPostings": [
+    {
+     "title": "Senior Storage Infrastructure Software Engineer",
+     "externalPath": "/job/US-CA-Santa-Clara/Senior-Storage-Infrastructure-Software-Engineer_JR2026658",
+     "locationsText": "US, CA, Santa Clara",
+     "postedOn": "Posted Today",
+     "bulletFields": [
+      "JR2026658"
+     ]
+    },
+    {
+     "title": "Senior Infrastructure Automation Engineer, Compute Platform - EDA Infrastructure",
+     "externalPath": "/job/US-NC-Remote/Senior-Infrastructure-Automation-Engineer--Compute-Platform_JR2023962",
+     "locationsText": "3 Locations",
+     "postedOn": "Posted Today",
+     "bulletFields": [
+      "JR2023962"
+     ]
+    },
+    {
+     "title": "Senior Machine Learning Engineer, Perception - Autonomous Driving",
+     "externalPath": "/job/US-CA-Santa-Clara/Senior-Machine-Learning-Engineer--Perception---Autonomous-Driving_JR2024785",
+     "locationsText": "2 Locations",
+     "postedOn": "Posted Today",
+     "bulletFields": [
+      "JR2024785"
+     ]
+    }
+   ]
+  },
+  "details": {
+   "/job/US-NC-Remote/Senior-Infrastructure-Automation-Engineer--Compute-Platform_JR2023962": {
+    "jobPostingInfo": {
+     "id": "be21dd777426103557f96186174a0000",
+     "title": "Senior Infrastructure Automation Engineer, Compute Platform - EDA Infrastructure",
+     "jobDescription": "<p><span>Managing twenty-five scheduler cells by hand does not scale, and we are not going to try. NVIDIA is building a config-as-code foundation for its EDA compute farm, and we need an automation engineer to own it end to end. You are joining at the point where this is still partially manual and inconsistently applie</p>",
+     "location": "US, NC, Remote",
+     "additionalLocations": [
+      "US, TX, Austin",
+      "US, Remote"
+     ],
+     "postedOn": "Posted Today",
+     "startDate": "2026-10-10",
+     "timeType": "Full time",
+     "jobReqId": "JR2023962",
+     "jobPostingId": "Senior-Infrastructure-Automation-Engineer--Compute-Platform_JR2023962",
+     "jobPostingSiteId": "NVIDIAExternalCareerSite",
+     "country": {
+      "descriptor": "United States of America",
+      "id": "bc33aa3152ec42d4995f4791a106ed09"
+     },
+     "canApply": true,
+     "posted": true,
+     "jobRequisitionLocation": {
+      "descriptor": "US, NC, Remote",
+      "country": {
+       "descriptor": "United States of America",
+       "id": "bc33aa3152ec42d4995f4791a106ed09",
+       "alpha2Code": "US"
+      }
+     },
+     "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-NC-Remote/Senior-Infrastructure-Automation-Engineer--Compute-Platform_JR2023962"
+    },
+    "hiringOrganization": {
+     "name": "2100 NVIDIA USA"
+    }
+   },
+   "/job/US-CA-Santa-Clara/Senior-Machine-Learning-Engineer--Perception---Autonomous-Driving_JR2024785": {
+    "jobPostingInfo": {
+     "id": "d89c00d78694103ef8351c355a5d0000",
+     "title": "Senior Machine Learning Engineer, Perception - Autonomous Driving",
+     "jobDescription": "<p>Intelligent machines powered by Artificial Intelligence computers that can learn, reason and interact with people are no longer science fiction. GPU Deep Learning has provided the foundation for machines to learn, perceive, reason and solve problems. Now, NVIDIA’s GPU runs Deep Learning algorithms, simulating human </p>",
+     "location": "US, CA, Santa Clara",
+     "additionalLocations": [
+      "US, CA, Remote"
+     ],
+     "postedOn": "Posted Today",
+     "startDate": "2026-10-10",
+     "timeType": "Full time",
+     "jobReqId": "JR2024785",
+     "jobPostingId": "Senior-Machine-Learning-Engineer--Perception---Autonomous-Driving_JR2024785",
+     "jobPostingSiteId": "NVIDIAExternalCareerSite",
+     "country": {
+      "descriptor": "United States of America",
+      "id": "bc33aa3152ec42d4995f4791a106ed09"
+     },
+     "canApply": true,
+     "posted": true,
+     "jobRequisitionLocation": {
+      "descriptor": "US, CA, Santa Clara",
+      "country": {
+       "descriptor": "United States of America",
+       "id": "bc33aa3152ec42d4995f4791a106ed09",
+       "alpha2Code": "US"
+      }
+     },
+     "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Machine-Learning-Engineer--Perception---Autonomous-Driving_JR2024785"
+    },
+    "hiringOrganization": {
+     "name": "2100 NVIDIA USA"
+    }
+   },
+   "/job/US-CA-Santa-Clara/Senior-Storage-Infrastructure-Software-Engineer_JR2026658": {
+    "jobPostingInfo": {
+     "id": "317e200bb4871032915f214d8b960000",
+     "title": "Senior Storage Infrastructure Software Engineer",
+     "jobDescription": "<p>NVIDIA has been transforming computer graphics, PC gaming, and accelerated computing for more than 25 years. It’s a unique legacy of innovation that’s fueled by great technology—and amazing people.<span> Widely considered to be one of the technology world’s most desirable employers, NVIDIA is an industry leader with</p>",
+     "location": "US, CA, Santa Clara",
+     "postedOn": "Posted Today",
+     "startDate": "2026-10-10",
+     "timeType": "Full time",
+     "jobReqId": "JR2026658",
+     "jobPostingId": "Senior-Storage-Infrastructure-Software-Engineer_JR2026658",
+     "jobPostingSiteId": "NVIDIAExternalCareerSite",
+     "country": {
+      "descriptor": "United States of America",
+      "id": "bc33aa3152ec42d4995f4791a106ed09"
+     },
+     "canApply": true,
+     "posted": true,
+     "jobRequisitionLocation": {
+      "descriptor": "US, CA, Santa Clara",
+      "country": {
+       "descriptor": "United States of America",
+       "id": "bc33aa3152ec42d4995f4791a106ed09",
+       "alpha2Code": "US"
+      }
+     },
+     "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Storage-Infrastructure-Software-Engineer_JR2026658"
+    },
+    "hiringOrganization": {
+     "name": "2100 NVIDIA USA"
+    }
+   }
+  }
+ },
+ "gem": {
+  "_note": "Recorded 2026-10-10 from the public Gem job board rootly; trimmed to two postings with shortened content. Illustrative test data only.",
+  "board": "rootly",
+  "listing": [
+   {
+    "absolute_url": "https://jobs.gem.com/rootly/am9icG9zdDqm8Z4g3cQb-tyFWTMorAfN",
+    "content": "<h3><strong>About Rootly</strong></h3><div>At&nbsp;<a href=\"https://rootly.com/\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(109, 85, 189);\">Rootly</a>, we are on a mission to be the go-to way companies respond when things go wrong, helping every organization be more reliable. We do ",
+    "content_plain": "About Rootly   At&nbsp; Rootly , we are on a mission to be the go-to way companies respond when things go wrong, helping every organization be more reliable. We do",
+    "created_at": "2026-09-25T22:14:42.436Z",
+    "departments": [
+     {
+      "child_ids": [],
+      "id": "4005912007",
+      "name": "Engineering",
+      "parent_id": null
+     }
+    ],
+    "employment_type": "full_time",
+    "first_published_at": "2026-09-25T22:16:35.727Z",
+    "id": "am9icG9zdDqm8Z4g3cQb-tyFWTMorAfN",
+    "internal_job_id": "am9iOrV8KGOtPE70u18wIDChnbo",
+    "location": {
+     "name": "Toronto, Canada"
+    },
+    "location_type": "hybrid",
+    "offices": [
+     {
+      "child_ids": [],
+      "child_office_external_ids": [],
+      "id": "4005805007",
+      "location": {
+       "name": "Toronto, Canada"
+      },
+      "name": "Office",
+      "parent_id": null,
+      "parent_office_external_id": null
+     }
+    ],
+    "requisition_id": "R73",
+    "title": "Engineering Manager",
+    "updated_at": "2026-09-25T22:16:35.727Z"
+   },
+   {
+    "absolute_url": "https://jobs.gem.com/rootly/am9icG9zdDoOj567N2lALN5zfES0Lp2h",
+    "content": "<h3><strong>About Rootly</strong></h3><div>At&nbsp;<a href=\"https://rootly.com/\" rel=\"noopener noreferrer\" target=\"_blank\">Rootly</a>, we are on a mission to be the go-to way companies respond when things go wrong, helping every organization be more reliable. We do this by building an industry-leadi",
+    "content_plain": "About Rootly   At&nbsp; Rootly , we are on a mission to be the go-to way companies respond when things go wrong, helping every organization be more reliable. We do this by building an industry-leadi",
+    "created_at": "2026-06-26T15:21:10.531Z",
+    "departments": [
+     {
+      "child_ids": [],
+      "id": "4005911007",
+      "name": "Sales",
+      "parent_id": null
+     }
+    ],
+    "employment_type": "full_time",
+    "first_published_at": "2026-06-26T15:25:03.791Z",
+    "id": "am9icG9zdDoOj567N2lALN5zfES0Lp2h",
+    "internal_job_id": "am9iOsEzhjC5oMXVF_BgwWJ154U",
+    "location": {
+     "name": "Toronto, Canada"
+    },
+    "location_type": "remote",
+    "offices": [
+     {
+      "child_ids": [],
+      "child_office_external_ids": [],
+      "id": "4005805007",
+      "location": {
+       "name": "Toronto, Canada"
+      },
+      "name": "Office",
+      "parent_id": null,
+      "parent_office_external_id": null
+     }
+    ],
+    "requisition_id": "R15",
+    "title": "Enterprise Account Executive (Bay Area)",
+    "updated_at": "2026-07-14T19:57:54.703Z"
+   }
+  ]
+ }
+}

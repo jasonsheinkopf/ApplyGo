@@ -1,0 +1,91 @@
+name: ApplyGo ATS Sweep
+
+# Scheduled parallel ATS sweep (#1334); docs/automation/parallel-sweep.md.
+# Disabled by default: the job runs only when the repository variable
+# APPLYGO_SWEEP_ENABLED is exactly 'true'. Enabling it is an owner-gated step,
+# as is deploying the applygo-github-relay version that accepts this workflow.
+# No credential is stored in GitHub: the runner authenticates with this workflow's
+# GitHub OIDC token (audience applygo-ats-sweep), which the relay accepts only
+# from this file on main, for schedule and workflow_dispatch events.
+#
+# Logs are public on a public repository or fork, so the run prints counts,
+# outcomes and opaque run/source IDs only, never person IDs, names, companies or
+# job titles. Keep the relay URL in a repository secret (masked in logs); the
+# same-named repository variable still works but is shown in logs.
+# Policy is not set here: the people swept (active people with
+# person_workspace.config.search.scheduled_sweep) and the run cap and concurrency
+# (career.meta sweep_policy) come from the database through the relay. The
+# variables below stay only as overrides. A repository that has not set the
+# sweep up yet skips cleanly: without APPLYGO_SWEEP_ENABLED the job is skipped,
+# and with it but without a relay URL the run ends successfully with one notice.
+
+on:
+  schedule:
+    # Every 6 hours at 02:53, 08:53, 14:53 and 20:53 UTC (#1374), off the hour to
+    # avoid the scheduler's top-of-hour backlog. Each firing continues the
+    # person's open sweep run; the server starts a new one only when none runs.
+    - cron: '53 2-23/6 * * *'
+  workflow_dispatch:
+    inputs:
+      concurrency:
+        description: Parallel ingest calls (1-16); empty uses the database sweep_policy
+        required: false
+        default: ''
+      max_minutes:
+        description: Stop dispatching new sources after this many minutes
+        required: false
+        default: '110'
+
+permissions:
+  contents: read
+  id-token: write
+
+# One sweep at a time; a second trigger waits instead of racing the first.
+# GitHub keeps at most one waiting run per group, so a backlog collapses to one.
+# The 130-minute job timeout is far below the 6-hour interval.
+concurrency:
+  group: applygo-ats-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    if: vars.APPLYGO_SWEEP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    env:
+      # Deployment wiring, kept out of Git. A secret wins over the variable of the same name;
+      # prefer secrets, which GitHub masks in the public log.
+      # Optional override: comma-separated person IDs to sweep instead of the database's list.
+      APPLYGO_SWEEP_PERSON_IDS: ${{ secrets.APPLYGO_SWEEP_PERSON_IDS || vars.APPLYGO_SWEEP_PERSON_IDS }}
+      # The Neon `githubrelay` URL (docs/automation/parallel-sweep.md).
+      APPLYGO_RELAY_URL: ${{ secrets.APPLYGO_RELAY_URL || vars.APPLYGO_RELAY_URL }}
+    steps:
+      - name: Check the sweep is set up
+        id: setup
+        shell: bash
+        run: |
+          if [[ -z "${APPLYGO_RELAY_URL// /}" ]]; then
+            echo '::notice title=Sweep not set up::Skipped: set APPLYGO_RELAY_URL (docs/automation/parallel-sweep.md).'
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          node-version: '24'
+
+      - name: Run the parallel sweep
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          # Empty values use the database's sweep_policy (max_runs_per_day, min_run_gap_hours,
+          # concurrency); a variable or input set here overrides it for this repository.
+          APPLYGO_SWEEP_CONCURRENCY: ${{ inputs.concurrency || vars.APPLYGO_SWEEP_CONCURRENCY }}
+          APPLYGO_SWEEP_MAX_MINUTES: ${{ inputs.max_minutes || '110' }}
+          APPLYGO_SWEEP_MAX_RUNS_PER_DAY: ${{ vars.APPLYGO_SWEEP_MAX_RUNS_PER_DAY }}
+          APPLYGO_SWEEP_MIN_RUN_GAP_HOURS: ${{ vars.APPLYGO_SWEEP_MIN_RUN_GAP_HOURS }}
+        run: node scripts/sweep/parallel-sweep.mjs --transport relay

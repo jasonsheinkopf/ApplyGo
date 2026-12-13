@@ -1,0 +1,185 @@
+name: Upgrade the Neon database (owner only)
+
+# Owner-run `node neon/migrate.mjs upgrade` against the installation's database, for an owner
+# whose own machine cannot reach Postgres. Dispatch-only: nothing runs on push.
+# Runbook: docs/development/schema-evolution.md#from-github-actions
+#
+# Uses the same names as deploy-neon-functions.yml and nothing else: the secret NEON_API_KEY and
+# the variables NEON_PROJECT_ID, NEON_BRANCH (default main) and APPLYGO_NEON_DATABASE_NAME
+# (default applygo_production). The runtime role cannot run DDL, so
+# scripts/operator/neon-owner-url.mjs asks the Neon API for the database's owner role and a
+# direct (non-pooled) connection for it. The connection string is masked and lives only in the
+# job environment; it is never printed and never in the report.
+#
+# - rehearsal=true copies the branch to a new upgrade-rehearsal-<time>-run<id> branch with its own
+#   compute and runs the upgrade there; the configured branch is not touched. Delete that branch by
+#   hand once it has been reviewed.
+# - apply=true with backup_branch=true (default) first creates pre-upgrade-<time>-run<id> from the
+#   branch, with no compute: the rollback point. Delete it by hand once the new schema is proven.
+#
+# Every input reaches the shell through env: and is quoted there, never as an expression in run: text.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the plan. Leave off for a dry run that changes nothing.
+        type: boolean
+        default: false
+      already_applied:
+        description: Comma-separated migration file names already in the database (passed to --already-applied). Leave empty when every listed file is new.
+        type: string
+        default: ''
+      backup_branch:
+        description: With apply, first create a pre-upgrade backup branch (the rollback point). Skipped on a dry run and on a rehearsal.
+        type: boolean
+        default: true
+      rehearsal:
+        description: Run on a new upgrade-rehearsal branch copied from the configured branch, which stays untouched. Delete that branch by hand after review.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Shared with deploy-neon-functions.yml, so an upgrade and a function deploy never change the same
+# installation at the same time; neither cancels a run in progress.
+concurrency:
+  group: deploy-neon-functions
+  cancel-in-progress: false
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    environment: neon-functions
+    timeout-minutes: 30
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+      NEON_BRANCH: ${{ vars.NEON_BRANCH || 'main' }}
+      APPLYGO_MIGRATION_TARGET_DATABASE: ${{ vars.APPLYGO_NEON_DATABASE_NAME || 'applygo_production' }}
+      APPLYGO_MIGRATION_REPORT: migration-report.json
+      INPUT_APPLY: ${{ inputs.apply }}
+      INPUT_ALREADY_APPLIED: ${{ inputs.already_applied }}
+      INPUT_BACKUP_BRANCH: ${{ inputs.backup_branch }}
+      INPUT_REHEARSAL: ${{ inputs.rehearsal }}
+    steps:
+      - name: Require credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${NEON_API_KEY:-}" ]]; then
+            echo '::error title=Missing secret::Repository secret NEON_API_KEY is not set. See docs/development/deploy-functions.md.'
+            exit 1
+          fi
+          if [[ -z "${NEON_PROJECT_ID:-}" ]]; then
+            echo '::notice title=NEON_PROJECT_ID not set::Using the only project NEON_API_KEY can see; the run fails if it sees more than one.'
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install the migration runner's dependencies
+        run: npm ci --prefix neon --no-audit --no-fund
+
+      - name: Resolve the owner connection (and create the backup or rehearsal branch)
+        id: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--github-env)
+          if [[ "$INPUT_REHEARSAL" == "true" ]]; then
+            args+=(--rehearsal)
+          elif [[ "$INPUT_APPLY" == "true" && "$INPUT_BACKUP_BRANCH" == "true" ]]; then
+            args+=(--backup-branch)
+          fi
+          node scripts/operator/neon-owner-url.mjs "${args[@]}"
+
+      - name: Run the upgrade
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(upgrade)
+          if [[ -n "$INPUT_ALREADY_APPLIED" ]]; then
+            args+=(--already-applied "$INPUT_ALREADY_APPLIED")
+          fi
+          if [[ "$INPUT_APPLY" == "true" ]]; then
+            args+=(--apply)
+          fi
+          node neon/migrate.mjs "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/upgrade.log"
+
+      - name: Check that the report holds no connection string
+        if: always()
+        id: report
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f "$APPLYGO_MIGRATION_REPORT" ]]; then
+            echo 'No migration report: the run stopped before the runner started.'
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Fails on any URI scheme, or on the connection string or its password anywhere in the file.
+          if ! node -e '
+            const fs = require("node:fs");
+            const text = fs.readFileSync(process.env.APPLYGO_MIGRATION_REPORT, "utf8");
+            const secrets = [];
+            const url = process.env.APPLYGO_MIGRATION_TARGET_URL || "";
+            if (url) { secrets.push(url); try { const p = decodeURIComponent(new URL(url).password); if (p) secrets.push(p); } catch {} }
+            process.exit(/postgres(ql)?:\/\//i.test(text) || secrets.some((s) => text.includes(s)) ? 1 : 0);
+          '; then
+            echo '::error title=Report not uploaded::The migration report looks like it holds a connection string; it is not uploaded.'
+            rm -f "$APPLYGO_MIGRATION_REPORT"
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo 'present=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload the sanitized migration report
+        if: always() && steps.report.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-report
+          path: migration-report.json
+          retention-days: 30
+
+      - name: Write the job summary
+        if: always()
+        shell: bash
+        env:
+          TARGET_BRANCH: ${{ steps.target.outputs.target_branch }}
+          BACKUP_NAME: ${{ steps.target.outputs.backup_branch }}
+          BACKUP_ID: ${{ steps.target.outputs.backup_branch_id }}
+          REHEARSAL_NAME: ${{ steps.target.outputs.rehearsal_branch }}
+          REHEARSAL_ID: ${{ steps.target.outputs.rehearsal_branch_id }}
+        run: |
+          set -uo pipefail
+          {
+            echo '## Neon database upgrade'
+            echo
+            if [[ "$INPUT_APPLY" == "true" ]]; then echo '- Mode: **apply**'; else echo '- Mode: **dry run** (nothing changed)'; fi
+            echo "- Database: \`$APPLYGO_MIGRATION_TARGET_DATABASE\`"
+            if [[ -n "$REHEARSAL_NAME" ]]; then
+              echo "- Rehearsal branch: \`$REHEARSAL_NAME\` (\`$REHEARSAL_ID\`), copied from \`${TARGET_BRANCH:-$NEON_BRANCH}\`, which this run did not change. Delete it by hand in the Neon console once you have reviewed it."
+            else
+              echo "- Branch: \`${TARGET_BRANCH:-$NEON_BRANCH}\`"
+            fi
+            if [[ -n "$BACKUP_NAME" ]]; then
+              echo "- Backup branch: \`$BACKUP_NAME\` (\`$BACKUP_ID\`), the rollback point. Delete it by hand once the new schema is proven."
+            elif [[ "$INPUT_REHEARSAL" != "true" && "$INPUT_APPLY" == "true" ]]; then
+              echo '- Backup branch: none'
+            fi
+            if [[ "$INPUT_ALREADY_APPLIED" =~ ^[A-Za-z0-9_.,\ -]+$ ]]; then echo "- Already applied: \`$INPUT_ALREADY_APPLIED\`"; fi
+            echo
+            echo '### Runner output'
+            echo
+            echo '```text'
+            if [[ -f "$RUNNER_TEMP/upgrade.log" ]]; then
+              grep -E '^(upgrade:|Migration blocked|  (APPLY|MARK) )' "$RUNNER_TEMP/upgrade.log" || echo '(no plan lines)'
+            else
+              echo '(the runner did not start)'
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

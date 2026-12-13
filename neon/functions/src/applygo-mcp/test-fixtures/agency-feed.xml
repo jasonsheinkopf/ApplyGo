@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	>
+<!-- Synthetic WordPress job_listing feed page (fictional employer, people and jobs). -->
+<channel>
+	<title>Northwind Staffing | Jobs</title>
+	<atom:link href="https://jobs.northwind-staffing.example/feed/?post_type=job_listing" rel="self" type="application/rss+xml" />
+	<link>https://jobs.northwind-staffing.example/</link>
+	<description></description>
+	<lastBuildDate>Thu, 22 Oct 2026 21:11:03 +0000</lastBuildDate>
+	<item>
+		<title>Inside Sales &#8211; Japanese Bilingual</title>
+		<link>https://jobs.northwind-staffing.example/job/063406/</link>
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Thu, 22 Oct 2026 21:11:03 +0000</pubDate>
+		<guid isPermaLink="false">https://jobs.northwind-staffing.example/job/063406/</guid>
+		<description><![CDATA[<p>Inside Sales Location: San Jose, CA Hourly Pay: Approximately $28/hour [&#8230;]</p>]]></description>
+		<content:encoded><![CDATA[<p><span style="font-size: 14px">Inside Sales</span></p>
+<p><span style="font-size: 14px">Location: San Jose, CA</span></p>
+<p><span style="font-size: 14px">Hourly Pay: Approximately $28/hour</span></p>
+<p><span style="font-size: 14px">Employment Type: Full-time, Onsite, Temporary-to-Hire</span></p>
+<p>Professional Japanese and English proficiency required for coordinating orders between U.S. customers and Japan-based teams.</p>]]></content:encoded>
+	</item>
+	<item>
+		<title>Office Administrator -Japanese Bilingual</title>
+		<link>https://jobs.northwind-staffing.example/job/063383/</link>
+		<pubDate>Wed, 21 Oct 2026 16:04:37 +0000</pubDate>
+		<guid isPermaLink="false">https://jobs.northwind-staffing.example/job/063383/</guid>
+		<description><![CDATA[<p>Office Administrator [&#8230;]</p>]]></description>
+		<content:encoded><![CDATA[<p>Location: Downtown Chicago, IL</p><p>Compensation: $50,000&#8211;$60,000 annually, depending on experience</p><ul><li>Bilingual Japanese/English</li></ul>]]></content:encoded>
+	</item>
+	<item>
+		<title>Accounting Associate &amp; Payroll</title>
+		<link>https://jobs.northwind-staffing.example/job/accounting-associate-payroll/</link>
+		<pubDate>Tue, 20 Oct 2026 19:57:13 +0000</pubDate>
+		<guid isPermaLink="false">https://jobs.northwind-staffing.example/?post_type=job_listing&amp;p=63403</guid>
+		<description>&lt;p&gt;Work Location: Redondo Beach, CA | Hybrid&lt;/p&gt;&lt;p&gt;Salary: $65,000 &amp;#8211; $75,000&lt;/p&gt;</description>
+	</item>
+</channel>
+</rss>

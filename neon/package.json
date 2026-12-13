@@ -1,0 +1,12 @@
+{
+  "name": "applygo-production-migration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test migration.test.mjs functions/functions.test.mjs",
+    "build:functions": "node functions/build.mjs",
+    "test:functions": "node --test functions/functions.test.mjs"
+  },
+  "dependencies": {"postgres": "3.4.9", "jose": "6.2.10"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}

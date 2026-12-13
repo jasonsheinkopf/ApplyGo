@@ -1,0 +1,23 @@
+# Routine template: Gmail Lifecycle + Leads
+
+Question answered: **What does the Gmail Lifecycle + Leads routine do after its preamble ([shell](preamble-shell.md) or [connector-only](preamble-connector.md))?**
+
+It reads the last 24 hours of the person's job-search mail and records confirmations, replies, interviews, rejections and emailed leads. The person's assistant runs it hourly as one of the three missions. The mission text below is the routine itself; `scripts/operator/render-routine.mjs` puts a preamble in front of it.
+
+It needs a Gmail connector in either kind. Steps marked SHELL ONLY name their connector-only fallback.
+
+Contract: [`playbooks/applications/gmail-lifecycle-intake.md`](../applications/gmail-lifecycle-intake.md), with [`playbooks/applications/application-state.md`](../applications/application-state.md) and [`playbooks/search/manual-lead-intake.md`](../search/manual-lead-intake.md).
+
+<!-- prompt:start -->
+MISSION: ApplyGo Gmail Lifecycle + Leads. Contract: playbooks/applications/gmail-lifecycle-intake.md, with playbooks/applications/application-state.md and playbooks/search/manual-lead-intake.md. Do not run the production ATS search and do not submit applications.
+
+Without a Gmail connector, report "Gmail not connected" and stop. For each routed person, one at a time:
+A. Scan the rolling last 24 hours of the person's relevant Gmail (person_workspace gmail_account_hint) regardless of read/unread or inbox state, plus the contract's priority lead search. Check every message ID against get_email_checkpoints first; a processed message is skipped, a missing/partial/pending one is unfinished work.
+B. Classify each relevant message per the contract: application confirmation, recruiter/employer reply, interview/assessment/next step, rejection/offer/withdrawal, unsolicited recruiter interest, job/company lead from the person or another AI/agent, or noise. Read older thread context when the role is unclear; use the unique-company-candidate inference only when exactly one plausible job exists, and record that basis.
+C. Write the batch through the repository script, never ad hoc (SHELL ONLY): put lifecycle events, noise and lead bodies in $APPLYGO_OPERATOR_DIR/intake.json (shape in scripts/operator/gmail-intake.mjs), run `node scripts/operator/gmail-intake.mjs --person <person_id> --file $APPLYGO_OPERATOR_DIR/intake.json` to review the plan, then again with --commit. It records each event with a stable per-message request ID, checkpoints the message with its operation request IDs, ingests leads with ingest_lead_email, and reads every checkpoint back. record_application_event also clears the job's manual-submit flag; confirm with get_jobs and call set_manual_submit clear=true only if a confirmed application still shows one. CONNECTOR-ONLY FALLBACK, one message at a time and in this order: record_application_event for each lifecycle event (request_id gmail:<message_id>:<n>), record_lead or ingest_lead_email for a lead, then record_email_checkpoint for the message with the request IDs it used, and read it back with get_email_checkpoints. A message whose writes did not all read back stays unprocessed for the next run.
+D. Leads: for every credible employer in a lead, make sure the company, the person's watch and a verified ATS/careers source exist (the ingest result says what it registered); hand unresolved or ambiguous sources to Funnel Repair as one stable-fingerprint worker issue. An exact job still needs normal verification and fit gates before it is recommended.
+D2. Interviews: for each interview recorded in this run, only when get_drive_folders reports drive_connected true, make sure the job's application folder and its "<Company> - <Role> - Interview prep & notes" Google Doc exist (playbooks/applications/application-state.md, Interview prep and notes), record them with set_application_artifacts (drive_folder_id, notes_doc_id) and fill the doc's Status section with the stage and the date. Never reply to, accept or send anything. Without Drive, skip this and list the interview in the report.
+E. Mark a lead email read only after its checkpoint reads back processed and its writes were verified; leave unfinished ones unread. Never archive or delete mail. Workday verify links and security codes for in-flight applications belong to the Job Search Funnel routine; do not open them here.
+
+REPORT per person: confirmations reconciled, replies, interviews/assessments, rejections/offers, recruiter-interest messages needing attention, lead messages scanned/deduplicated/promoted/rejected/handed to repair, companies/sources/watches registered, issues queued, and blockers. A recruiter or employer reply always goes in the message to the owner.
+<!-- prompt:end -->

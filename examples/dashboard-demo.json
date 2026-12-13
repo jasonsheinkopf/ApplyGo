@@ -1,0 +1,885 @@
+{
+  "demo": true,
+  "generated_at": "2026-09-09T12:00:00Z",
+  "selected_person_id": "demo",
+  "job_tags": [
+    {"key": "remote", "label": "Remote", "description": "Fully remote work. Built in: the job board lists the job as remote (its location says Remote), or the posting text offers fully remote work. Not hybrid.", "builtin": true},
+    {"key": "agentic", "label": "Agentic", "description": "Builds or deploys AI agents that take actions for users."},
+    {"key": "physical-ai", "label": "Physical AI", "description": "AI that works with vehicles, devices, robots or other engineered systems."},
+    {"key": "teaching", "label": "Teaching", "description": "Jobs where teaching or training others is a core part of the role."}
+  ],
+  "profiles": [
+    {
+      "person_id": "demo",
+      "full_name": "Sample profile"
+    }
+  ],
+  "recent_jobs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "status": "recommended",
+      "company": "Northstar Robotics",
+      "title": "Applied AI Engineer",
+      "tags": ["remote", "agentic", "physical-ai"],
+      "location": "Remote \u00b7 United States",
+      "fit_score": 96,
+      "url": "https://example.com/sample-jobs/1",
+      "posted_at": "2026-09-08T09:00:00Z",
+      "discovered_at": "2026-09-09T10:00:00Z",
+      "origin_category": "ats",
+      "provider": "greenhouse",
+      "retrieval_mode": "public_api",
+      "network": {
+        "total": 5,
+        "connected": 2,
+        "pending": 3,
+        "queued": 0,
+        "contacts": [
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c1",
+            "name": "Avery Sample",
+            "headline": "Robotics Software Engineer at Northstar Robotics",
+            "status": "messaged",
+            "linkedin_url": "https://example.com/sample-profiles/avery-sample"
+          },
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c2",
+            "name": "Jordan Example",
+            "headline": "Perception Lead at Northstar Robotics",
+            "status": "accepted",
+            "linkedin_url": "https://example.com/sample-profiles/jordan-example"
+          },
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c3",
+            "name": "Riley Placeholder",
+            "headline": "ML Engineer at Northstar Robotics",
+            "status": "invited",
+            "linkedin_url": "https://example.com/sample-profiles/riley-placeholder"
+          },
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c4",
+            "name": "Casey Fictional",
+            "headline": "Product Manager at Northstar Robotics",
+            "status": "invited",
+            "linkedin_url": "https://example.com/sample-profiles/casey-fictional"
+          },
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c5",
+            "name": "Morgan Demo",
+            "headline": "Controls Engineer at Northstar Robotics",
+            "status": "invited",
+            "linkedin_url": "https://example.com/sample-profiles/morgan-demo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "company": "Harbor Labs",
+      "title": "Forward Deployed Engineer",
+      "tags": ["agentic"],
+      "location": "Denver, CO \u00b7 Hybrid",
+      "fit_score": 94,
+      "url": "https://example.com/sample-jobs/2",
+      "posted_at": "2026-09-08T09:00:00Z",
+      "discovered_at": "2026-09-09T10:00:00Z",
+      "origin_category": "ats",
+      "provider": "ashby",
+      "retrieval_mode": "public_api",
+      "manual_submit_reason": "CAPTCHA at submit",
+      "manual_submit_at": "2026-09-09T11:00:00Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "status": "recommended",
+      "company": "Meridian Systems",
+      "title": "AI Solutions Engineer",
+      "tags": ["physical-ai"],
+      "location": "Los Angeles, CA \u00b7 Hybrid",
+      "fit_score": 92,
+      "url": "https://example.com/sample-jobs/3",
+      "posted_at": "2026-09-08T09:00:00Z",
+      "discovered_at": "2026-09-09T10:00:00Z",
+      "origin_category": "ats",
+      "provider": "lever",
+      "retrieval_mode": "public_api",
+      "network": {
+        "total": 2,
+        "connected": 0,
+        "pending": 0,
+        "queued": 2,
+        "contacts": [
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c6",
+            "name": "Taylor Sample",
+            "headline": "Solutions Architect at Meridian Systems",
+            "status": "queued",
+            "linkedin_url": "https://example.com/sample-profiles/taylor-sample"
+          },
+          {
+            "contact_id": "00000000-0000-4000-8000-0000000000c7",
+            "name": "Quinn Example",
+            "headline": "Data Scientist at Meridian Systems",
+            "status": "queued",
+            "linkedin_url": "https://example.com/sample-profiles/quinn-example"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "company": "Juniper Works",
+      "title": "AI Product Engineer",
+      "tags": ["remote", "agentic"],
+      "location": "Remote \u00b7 United States",
+      "fit_score": 90,
+      "url": "https://example.com/sample-jobs/4",
+      "posted_at": "2026-09-08T09:00:00Z",
+      "discovered_at": "2026-09-09T10:00:00Z",
+      "origin_category": "ats",
+      "provider": "greenhouse",
+      "retrieval_mode": "public_api",
+      "manual_submit_reason": "Workday account needed",
+      "manual_submit_at": "2026-09-09T11:30:00Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "status": "recommended",
+      "company": "Cobalt Ridge Software",
+      "title": "ML Platform Engineer",
+      "tags": ["remote"],
+      "location": "Remote \u00b7 United States",
+      "fit_score": 89,
+      "url": "https://example.com/sample-jobs/5",
+      "posted_at": "2026-09-08T09:00:00Z",
+      "discovered_at": "2026-09-09T10:00:00Z",
+      "origin_category": "ats",
+      "provider": "greenhouse",
+      "retrieval_mode": "public_api",
+      "apply_warning": {"code": "company_recent_rejection", "message": "Cobalt Ridge Software rejected you on Aug 28, 2026 (illustrative)", "rejected_at": "2026-08-28T16:00:00.000Z"}
+    }
+  ],
+  "applications": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "applied",
+      "stage": "waiting",
+      "applied_at": "2026-09-07T15:00:00Z",
+      "updated_at": "2026-09-07T15:00:00Z",
+      "source_channel": "dashboard",
+      "job": {
+        "id": "00000000-0000-4000-8000-0000000000a1",
+        "company": "Cobalt Dynamics",
+        "title": "Robot Learning Engineer",
+        "url": "https://example.com/sample-jobs/a1"
+      },
+      "links": {
+        "posting": "https://example.com/sample-jobs/a1",
+        "resume": null,
+        "answers": null,
+        "notes": null,
+        "folder": null
+      },
+      "outreach": [
+        {
+          "job_id": "00000000-0000-4000-8000-0000000000a1",
+          "contact_id": "00000000-0000-4000-8000-0000000000c8",
+          "full_name": "Sam Illustrative",
+          "headline": "Staff Engineer at Cobalt Dynamics",
+          "linkedin_url": "https://example.com/sample-profiles/sam-illustrative",
+          "contact_status": "accepted",
+          "next_step": "send_applied_heads_up"
+        },
+        {
+          "job_id": "00000000-0000-4000-8000-0000000000a1",
+          "contact_id": "00000000-0000-4000-8000-0000000000c9",
+          "full_name": "Drew Sample",
+          "headline": "Recruiting Partner at Cobalt Dynamics",
+          "linkedin_url": "https://example.com/sample-profiles/drew-sample",
+          "contact_status": "invited",
+          "next_step": "wait_for_connection"
+        },
+        {
+          "job_id": "00000000-0000-4000-8000-0000000000a1",
+          "contact_id": "00000000-0000-4000-8000-0000000000c10",
+          "full_name": "Jamie Example",
+          "headline": "Research Scientist at Cobalt Dynamics",
+          "linkedin_url": "https://example.com/sample-profiles/jamie-example",
+          "contact_status": "queued",
+          "next_step": "send_connection_invite_now"
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b2",
+      "status": "applied",
+      "stage": "response",
+      "applied_at": "2026-09-02T15:00:00Z",
+      "updated_at": "2026-09-05T15:00:00Z",
+      "source_channel": "gmail",
+      "job": {
+        "id": "00000000-0000-4000-8000-0000000000a2",
+        "company": "Lumen Field Robotics",
+        "title": "Applied Scientist, Manipulation",
+        "url": "https://example.com/sample-jobs/a2"
+      },
+      "links": {
+        "posting": "https://example.com/sample-jobs/a2",
+        "resume": null,
+        "answers": null,
+        "notes": null,
+        "folder": null
+      },
+      "outreach": [
+        {
+          "job_id": "00000000-0000-4000-8000-0000000000a2",
+          "contact_id": "00000000-0000-4000-8000-0000000000c11",
+          "full_name": "Rowan Placeholder",
+          "headline": "Engineering Manager at Lumen Field Robotics",
+          "linkedin_url": "https://example.com/sample-profiles/rowan-placeholder",
+          "contact_status": "met",
+          "next_step": "send_applied_heads_up"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "rated_total": 120,
+    "recommended_open": 30,
+    "passed": 25,
+    "invalid": 5,
+    "applied_from_rated": 60,
+    "historical_applications": 12,
+    "applied": 72,
+    "waiting": 14,
+    "response": 38,
+    "rejected": 12,
+    "ghosted": 8,
+    "ghost_after_days": 30,
+    "other_application_statuses": 0
+  },
+  "pipeline_metrics": {
+    "timezone": "UTC",
+    "window_days": 7,
+    "as_of": "2026-09-09T12:00:00.000Z",
+    "submitted": {
+      "today": 4,
+      "last_7_days": 19,
+      "by_provider": [
+        {
+          "provider": "greenhouse",
+          "today": 2,
+          "last_7_days": 8
+        },
+        {
+          "provider": "ashby",
+          "today": 1,
+          "last_7_days": 5
+        },
+        {
+          "provider": "lever",
+          "today": 0,
+          "last_7_days": 2
+        },
+        {
+          "provider": "workday",
+          "today": 1,
+          "last_7_days": 3
+        },
+        {
+          "provider": "gem",
+          "today": 0,
+          "last_7_days": 0
+        },
+        {
+          "provider": "other",
+          "today": 0,
+          "last_7_days": 1
+        }
+      ]
+    },
+    "manual_submit": {
+      "total": 6,
+      "by_reason": {
+        "captcha": 3,
+        "login_required": 0,
+        "account_required": 2,
+        "human_verification": 1,
+        "other": 0
+      }
+    },
+    "still_open": 30,
+    "waiting": 14,
+    "responses": {
+      "last_7_days": 2,
+      "total": 38
+    },
+    "rejections": {
+      "last_7_days": 3,
+      "total": 12
+    },
+    "last_sweep": {
+      "status": "completed",
+      "started_at": "2026-09-09T10:02:00.000Z",
+      "finished_at": "2026-09-09T10:49:30.000Z",
+      "duration_ms": 2850000,
+      "timing_source": "sweep_timing",
+      "sources": 240,
+      "candidates": 1180,
+      "recommended": 7
+    },
+    "applying_paused": true
+  },
+  "sourcing": {
+    "companies_7d": [
+      {
+        "company": "Northstar Robotics",
+        "provider": "greenhouse",
+        "retrieval_mode": "public_api",
+        "source_health": "healthy",
+        "last_success_at": "2026-09-09T11:55:00Z",
+        "ats_seen_7d": 120,
+        "ats_new_7d": 30,
+        "ingested_7d": 25,
+        "deep_selected_7d": 12,
+        "rated_7d": 10,
+        "surfaced_7d": 8,
+        "applied_7d": 6
+      },
+      {
+        "company": "Harbor Labs",
+        "provider": "ashby",
+        "retrieval_mode": "public_api",
+        "source_health": "healthy",
+        "last_success_at": "2026-09-09T11:55:00Z",
+        "ats_seen_7d": 103,
+        "ats_new_7d": 26,
+        "ingested_7d": 22,
+        "deep_selected_7d": 11,
+        "rated_7d": 9,
+        "surfaced_7d": 7,
+        "applied_7d": 5
+      },
+      {
+        "company": "Meridian Systems",
+        "provider": "lever",
+        "retrieval_mode": "public_api",
+        "source_health": "healthy",
+        "last_success_at": "2026-09-09T11:55:00Z",
+        "ats_seen_7d": 86,
+        "ats_new_7d": 22,
+        "ingested_7d": 19,
+        "deep_selected_7d": 10,
+        "rated_7d": 8,
+        "surfaced_7d": 6,
+        "applied_7d": 4
+      },
+      {
+        "company": "Juniper Works",
+        "provider": "greenhouse",
+        "retrieval_mode": "public_api",
+        "source_health": "healthy",
+        "last_success_at": "2026-09-09T11:55:00Z",
+        "ats_seen_7d": 69,
+        "ats_new_7d": 18,
+        "ingested_7d": 16,
+        "deep_selected_7d": 9,
+        "rated_7d": 7,
+        "surfaced_7d": 5,
+        "applied_7d": 3
+      }
+    ],
+    "company_histogram_7d": [
+      {
+        "label": "0",
+        "companies": 0
+      },
+      {
+        "label": "1\u20135",
+        "companies": 0
+      },
+      {
+        "label": "6\u201310",
+        "companies": 0
+      },
+      {
+        "label": "11\u201325",
+        "companies": 2
+      },
+      {
+        "label": "26\u201350",
+        "companies": 2
+      },
+      {
+        "label": "51+",
+        "companies": 0
+      }
+    ]
+  },
+  "search_status": {
+    "person_id": "demo",
+    "run_id": "00000000-0000-4000-8000-000000000001",
+    "status": "running",
+    "state": "running_resumable",
+    "started_at": "2026-09-09T11:00:00Z",
+    "completed_at": null,
+    "last_activity_at": "2026-09-09T11:40:00Z",
+    "coverage_tracked": true,
+    "api": {
+      "assigned": 12,
+      "attempted": 8,
+      "succeeded": 7,
+      "succeeded_with_jobs": 5,
+      "succeeded_empty": 2,
+      "failed_unknown_coverage": 1,
+      "remaining": 4,
+      "live_postings_observed": 143,
+      "failed_sources": [
+        {
+          "source_id": "00000000-0000-4000-8000-0000000000f1",
+          "company": "Example Robotics",
+          "error": "ats_retrieval_failed"
+        }
+      ]
+    },
+    "manual": {
+      "scope_contract": "frozen_run_assignment_v1",
+      "assigned": 4,
+      "unaccounted": 2,
+      "deferred": 0,
+      "deferred_missing_reason": 0
+    },
+    "coverage_complete": false,
+    "candidates": 11,
+    "pending_reviews": 3,
+    "backlog_guard": {
+      "max_pending_reviews_before_fetch": 25,
+      "blocking_ingestion": false
+    },
+    "decisions": {
+      "selected": 3,
+      "deferred": 5
+    },
+    "funnel": {
+      "light_screen": 11,
+      "deep_review": 3
+    }
+  },
+  "network": {
+    "today": "2026-09-09",
+    "status_counts": {
+      "queued": 18,
+      "invited": 6,
+      "accepted": 3,
+      "messaged": 2,
+      "met": 1,
+      "ignored": 1,
+      "withdrawn": 0,
+      "skipped": 2
+    },
+    "contacts_total": 33,
+    "invite_queue": [
+      {
+        "contact_id": "00000000-0000-4000-8000-0000000000d1",
+        "full_name": "Parker Sample",
+        "headline": "Autonomy Engineer at Harbor Labs",
+        "company_name": "Harbor Labs",
+        "region": "Harbor District",
+        "linkedin_url": "https://example.com/sample-profiles/parker-sample",
+        "note_draft": "Hi Parker, your post on replaying field logs to test planners came across my feed. Grading the whole trajectory instead of the final pose matches what I've seen evaluating learning systems for robots. Has that stuck on your team?",
+        "planned_send_date": "2026-09-08",
+        "outreach": {
+          "hook_type": "post",
+          "needs_post_check": false,
+          "followup_dm": "Thanks for connecting, Parker. I'm curious how Harbor Labs decides which field logs become regression tests: is it mostly incidents, or do you sample routine runs too?",
+          "evidence": [
+            {"kind": "post", "snippet": "Illustrative post: replay field logs and grade the full planner trajectory", "url": "https://example.com/sample-posts/parker-field-logs"}
+          ]
+        },
+        "legacy_draft": false
+      },
+      {
+        "contact_id": "00000000-0000-4000-8000-0000000000d2",
+        "full_name": "Emerson Example",
+        "headline": "ML Platform Lead at Juniper Works",
+        "company_name": "Juniper Works",
+        "region": "Riverton Metro",
+        "linkedin_url": "https://example.com/sample-profiles/emerson-example",
+        "note_draft": "Hi Emerson, I see we both did the same master's program. I build ML tooling for product teams now, and Juniper Works' platform side is close to that. How do you like the platform team?",
+        "planned_send_date": "2026-09-09",
+        "outreach": {
+          "hook_type": "alumni",
+          "needs_post_check": true,
+          "followup_dm": null,
+          "evidence": [
+            {"kind": "education", "snippet": "Illustrative profile: same master's program", "url": null}
+          ]
+        },
+        "legacy_draft": false
+      },
+      {
+        "contact_id": "00000000-0000-4000-8000-0000000000d3",
+        "full_name": "Hayden Fictional",
+        "headline": "Perception Engineer at Northstar Robotics",
+        "company_name": "Northstar Robotics",
+        "region": "Lakeport Area",
+        "linkedin_url": "https://example.com/sample-profiles/hayden-fictional",
+        "note_draft": null,
+        "planned_send_date": "2026-09-09"
+      }
+    ],
+    "invite_queue_total": 3,
+    "invited": [
+      {
+        "contact_id": "00000000-0000-4000-8000-0000000000e1",
+        "full_name": "Reese Sample",
+        "headline": "Simulation Engineer at Meridian Systems",
+        "company_name": "Meridian Systems",
+        "linkedin_url": "https://example.com/sample-profiles/reese-sample",
+        "invited_at": "2026-09-01T17:00:00Z",
+        "outreach": {
+          "hook_type": "shared_background",
+          "needs_post_check": true,
+          "followup_dm": "Thanks for connecting, Reese. I taught for years before moving into ML, so I'm curious how Meridian onboards new simulation engineers: mostly docs, or pairing?",
+          "evidence": [
+            {"kind": "experience", "snippet": "Illustrative profile: former teacher, now simulation engineer", "url": null}
+          ]
+        }
+      },
+      {
+        "contact_id": "00000000-0000-4000-8000-0000000000e2",
+        "full_name": "Skyler Example",
+        "headline": "Research Engineer at Cobalt Dynamics",
+        "company_name": "Cobalt Dynamics",
+        "linkedin_url": "https://example.com/sample-profiles/skyler-example",
+        "invited_at": "2026-09-04T17:00:00Z"
+      }
+    ],
+    "invited_total": 6,
+    "heads_up_due": 2,
+    "companies_to_search": [
+      {
+        "company": "Cobalt Dynamics",
+        "fit_jobs": 4,
+        "best_fit": 95,
+        "has_application": true
+      },
+      {
+        "company": "Vantage Motion",
+        "fit_jobs": 3,
+        "best_fit": 91,
+        "has_application": false
+      },
+      {
+        "company": "Orchard Automation",
+        "fit_jobs": 2,
+        "best_fit": 89,
+        "has_application": false
+      },
+      {
+        "company": "Tidewater AI",
+        "fit_jobs": 1,
+        "best_fit": 86,
+        "has_application": false
+      }
+    ]
+  },
+  "today": {
+    "as_of": "2026-09-09T12:00:00.000Z",
+    "since": "2026-09-08T21:00:00.000Z",
+    "replies": {
+      "window_days": 21,
+      "total": 2,
+      "rows": [
+        {
+          "id": "00000000-0000-4000-8000-0000000000b2",
+          "status": "applied",
+          "stage": "interview",
+          "applied_at": "2026-09-02T15:00:00Z",
+          "updated_at": "2026-09-09T08:10:00Z",
+          "job": {
+            "id": "00000000-0000-4000-8000-0000000000a2",
+            "company": "Lumen Field Robotics",
+            "title": "Applied Scientist, Manipulation",
+            "url": "https://example.com/sample-jobs/a2"
+          },
+          "last_event_type": "interview_requested",
+          "last_event_at": "2026-09-09T08:10:00Z",
+          "last_event_source": "gmail",
+          "last_event_summary": "Illustrative: the recruiter asks for two interview slots next week.",
+          "links": {
+            "posting": "https://example.com/sample-jobs/a2",
+            "resume": null,
+            "answers": null,
+            "notes": null,
+            "folder": null
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-0000000000b3",
+          "status": "recruiter_reply",
+          "stage": "response",
+          "applied_at": "2026-08-30T15:00:00Z",
+          "updated_at": "2026-09-08T17:30:00Z",
+          "job": {
+            "id": "00000000-0000-4000-8000-0000000000a3",
+            "company": "Quarry Point AI",
+            "title": "Machine Learning Engineer, Agents",
+            "url": "https://example.com/sample-jobs/a3"
+          },
+          "last_event_type": "recruiter_reply",
+          "last_event_at": "2026-09-08T17:30:00Z",
+          "last_event_source": "gmail",
+          "last_event_summary": "Illustrative: the recruiter would like a 20-minute intro call.",
+          "links": {
+            "posting": "https://example.com/sample-jobs/a3",
+            "resume": null,
+            "answers": null,
+            "notes": null,
+            "folder": null
+          }
+        }
+      ]
+    },
+    "approvals": {
+      "total": 6,
+      "new_since_last_visit": 2,
+      "fit_priority": 85,
+      "warned_total": 1,
+      "approved_today": 1,
+      "daily_limit": 5,
+      "remaining_today": 4,
+      "approved_total": 1,
+      "rows": [
+        {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "company": "Northstar Robotics",
+          "title": "Applied AI Engineer",
+          "tags": ["remote", "agentic", "physical-ai"],
+          "location": "Remote \u00b7 United States",
+          "fit_score": 96,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t01",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": "engineering",
+          "manual_submit_reason": null,
+          "manual_submit_at": null,
+          "apply_approved_at": null,
+          "apply_approved_by": null,
+          "apply_rejected_at": null,
+          "is_new": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000102",
+          "company": "Meridian Systems",
+          "title": "AI Solutions Engineer",
+          "tags": ["physical-ai"],
+          "location": "Los Angeles, CA \u00b7 Hybrid",
+          "fit_score": 92,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t02",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": null,
+          "manual_submit_reason": null,
+          "manual_submit_at": null,
+          "apply_approved_at": null,
+          "apply_approved_by": null,
+          "apply_rejected_at": null,
+          "is_new": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000103",
+          "company": "Tidewater Analytics",
+          "title": "LLM Platform Engineer",
+          "tags": ["agentic"],
+          "location": "San Francisco, CA \u00b7 Hybrid",
+          "fit_score": 88,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t03",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": "engineering",
+          "manual_submit_reason": null,
+          "manual_submit_at": null,
+          "apply_approved_at": null,
+          "apply_approved_by": null,
+          "apply_rejected_at": null,
+          "is_new": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000104",
+          "company": "Bright Harbor Learning",
+          "title": "AI Enablement Lead",
+          "tags": ["remote", "teaching"],
+          "location": "Remote \u00b7 United States",
+          "fit_score": 81,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t04",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": "teaching",
+          "manual_submit_reason": null,
+          "manual_submit_at": null,
+          "apply_approved_at": null,
+          "apply_approved_by": null,
+          "apply_rejected_at": null,
+          "is_new": false
+        }
+      ],
+      "approved": [
+        {
+          "id": "00000000-0000-4000-8000-000000000105",
+          "company": "Copperline Health",
+          "title": "Applied ML Engineer",
+          "tags": ["remote", "physical-ai"],
+          "location": "Remote \u00b7 United States",
+          "fit_score": 93,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t05",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": null,
+          "manual_submit_reason": null,
+          "manual_submit_at": null,
+          "apply_approved_at": "2026-09-09T09:15:00.000000Z",
+          "apply_approved_by": "Sample browser",
+          "apply_rejected_at": null
+        }
+      ]
+    },
+    "manual_submit": {
+      "total": 2,
+      "rows": [
+        {
+          "id": "00000000-0000-4000-8000-000000000106",
+          "company": "Harbor Labs",
+          "title": "Forward Deployed Engineer",
+          "tags": ["agentic"],
+          "location": "Denver, CO \u00b7 Hybrid",
+          "fit_score": 94,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t06",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": null,
+          "manual_submit_reason": "CAPTCHA at submit",
+          "manual_submit_at": "2026-09-09T11:00:00Z",
+          "apply_approved_at": "2026-09-08T09:00:00.000000Z",
+          "apply_approved_by": "Sample browser",
+          "apply_rejected_at": null
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000107",
+          "company": "Juniper Works",
+          "title": "AI Product Engineer",
+          "tags": ["remote", "agentic"],
+          "location": "Remote \u00b7 United States",
+          "fit_score": 90,
+          "status": "recommended",
+          "url": "https://example.com/sample-jobs/t07",
+          "posted_at": "2026-09-08T09:00:00Z",
+          "discovered_at": "2026-09-09T10:00:00Z",
+          "recommended_resume": null,
+          "manual_submit_reason": "Workday account needed",
+          "manual_submit_at": "2026-09-09T11:30:00Z",
+          "apply_approved_at": "2026-09-08T09:05:00.000000Z",
+          "apply_approved_by": "Sample browser",
+          "apply_rejected_at": null
+        }
+      ]
+    },
+    "networking": {
+      "today": "2026-09-09",
+      "heads_up_due": 2,
+      "queued": 18,
+      "due_today": 3,
+      "invited": 6,
+      "heads_up": [
+        {
+          "application_id": "00000000-0000-4000-8000-0000000000b1",
+          "job_id": "00000000-0000-4000-8000-0000000000a1",
+          "contact_id": "00000000-0000-4000-8000-0000000000c8",
+          "full_name": "Sam Illustrative",
+          "linkedin_url": "https://example.com/sample-profiles/sam-illustrative",
+          "contact_status": "accepted",
+          "company": "Cobalt Dynamics",
+          "title": "Robot Learning Engineer"
+        },
+        {
+          "application_id": "00000000-0000-4000-8000-0000000000b2",
+          "job_id": "00000000-0000-4000-8000-0000000000a2",
+          "contact_id": "00000000-0000-4000-8000-0000000000c11",
+          "full_name": "Rowan Placeholder",
+          "linkedin_url": "https://example.com/sample-profiles/rowan-placeholder",
+          "contact_status": "met",
+          "company": "Lumen Field Robotics",
+          "title": "Applied Scientist, Manipulation"
+        }
+      ]
+    },
+    "status": {
+      "search_status": {
+        "person_id": "demo",
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "status": "running",
+        "state": "running_resumable",
+        "started_at": "2026-09-09T11:00:00Z",
+        "completed_at": null,
+        "last_activity_at": "2026-09-09T11:40:00Z",
+        "coverage_tracked": true,
+        "api": {
+          "assigned": 12,
+          "attempted": 8,
+          "succeeded": 7,
+          "succeeded_with_jobs": 5,
+          "succeeded_empty": 2,
+          "failed_unknown_coverage": 1,
+          "remaining": 4,
+          "live_postings_observed": 143,
+          "failed_sources": [
+            {
+              "source_id": "00000000-0000-4000-8000-0000000000f1",
+              "company": "Example Robotics",
+              "error": "ats_retrieval_failed"
+            }
+          ]
+        },
+        "manual": {
+          "scope_contract": "frozen_run_assignment_v1",
+          "assigned": 4,
+          "unaccounted": 2,
+          "deferred": 0,
+          "deferred_missing_reason": 0
+        },
+        "coverage_complete": false,
+        "candidates": 11,
+        "pending_reviews": 3,
+        "backlog_guard": {
+          "max_pending_reviews_before_fetch": 25,
+          "blocking_ingestion": false
+        },
+        "decisions": {
+          "selected": 3,
+          "deferred": 5
+        },
+        "funnel": {
+          "light_screen": 11,
+          "deep_review": 3
+        }
+      },
+      "last_sweep": {
+        "status": "completed",
+        "started_at": "2026-09-09T10:02:00.000Z",
+        "finished_at": "2026-09-09T10:49:30.000Z",
+        "duration_ms": 2850000,
+        "timing_source": "sweep_timing",
+        "sources": 240,
+        "candidates": 1180,
+        "recommended": 7
+      },
+      "applying_paused": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": 4000001,
+  "title": "Applied AI Engineer (synthetic fixture)",
+  "company_name": "Northwind",
+  "questions": [
+    {"label": "First Name", "required": true, "fields": [{"name": "first_name", "type": "input_text", "values": []}]},
+    {"label": "Last Name", "required": true, "fields": [{"name": "last_name", "type": "input_text", "values": []}]},
+    {"label": "Email", "required": true, "fields": [{"name": "email", "type": "input_text", "values": []}]},
+    {"label": "Phone", "required": false, "fields": [{"name": "phone", "type": "input_text", "values": []}]},
+    {"label": "Resume/CV", "required": true, "fields": [{"name": "resume", "type": "input_file", "values": []}, {"name": "resume_text", "type": "textarea", "values": []}]},
+    {"label": "Cover Letter", "required": false, "fields": [{"name": "cover_letter", "type": "input_file", "values": []}, {"name": "cover_letter_text", "type": "textarea", "values": []}]},
+    {"label": "Portfolio upload", "required": false, "fields": [{"name": "question_1001", "type": "input_file", "values": []}]},
+    {"label": "LinkedIn Profile", "required": false, "fields": [{"name": "question_1002", "type": "input_text", "values": []}]},
+    {"label": "Why do you want to join Northwind?", "required": true, "fields": [{"name": "question_1003", "type": "textarea", "values": []}]},
+    {"label": "Are you legally authorized to work in the country where the job is located?", "required": true, "fields": [{"name": "question_1004", "type": "multi_value_single_select", "values": [{"label": "Yes", "value": 1}, {"label": "No", "value": 0}]}]},
+    {"label": "Which languages do you speak fluently?", "required": false, "fields": [{"name": "question_1005", "type": "multi_value_multi_select", "values": [{"label": "English", "value": 1}, {"label": "Spanish", "value": 2}]}]}
+  ],
+  "location_questions": [
+    {"label": "Longitude", "required": true, "fields": [{"name": "longitude", "type": "input_hidden", "values": []}]},
+    {"label": "Location", "required": true, "fields": [{"name": "location", "type": "input_text", "values": []}]}
+  ],
+  "compliance": [
+    {"type": "eeoc", "description": "Synthetic.", "questions": [
+      {"required": false, "label": "VeteranStatus", "fields": [{"name": "veteran_status", "type": "multi_value_single_select", "values": [{"label": "I don't wish to answer", "value": "3"}, {"label": "I am not a protected veteran", "value": "1"}]}]}
+    ]}
+  ],
+  "demographic_questions": {
+    "header": "Voluntary Self Identification",
+    "questions": [
+      {"id": 9001, "label": "Disability Status", "required": true, "type": "multi_value_single_select", "answer_options": [{"id": 1, "label": "Yes", "decline_to_answer": false}, {"id": 2, "label": "I don't wish to answer", "decline_to_answer": true}]},
+      {"id": 9002, "label": "Race or Ethnicity (optional)", "required": false, "type": "multi_value_multi_select", "answer_options": [{"id": 3, "label": "East Asian", "decline_to_answer": false}]}
+    ]
+  }
+}

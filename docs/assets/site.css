@@ -1,0 +1,57 @@
+/*
+ * ApplyGo colours for the documentation site (loaded by mkdocs.yml, extra_css).
+ *
+ * The three colours come from the logo: navy #080e27 (the "R" and "Role"),
+ * violet #6a2af4 (the arrow and "Ops") and blue #0d5bfb (the dot). mkdocs.yml
+ * sets `primary: custom` and `accent: custom`, so the theme reads them from
+ * the variables below. The header is navy in both schemes; links are violet
+ * and the hover colour is blue, lightened in the dark scheme so they keep at
+ * least 4.5:1 contrast against the page background.
+ */
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #080e27;
+  --md-primary-fg-color--light: #1c2550;
+  --md-primary-fg-color--dark: #050919;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #0d5bfb;
+  --md-accent-fg-color--transparent: #0d5bfb1a;
+  --md-typeset-a-color: #5b21d6;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 229;
+  --md-primary-fg-color: #080e27;
+  --md-primary-fg-color--light: #1c2550;
+  --md-primary-fg-color--dark: #050919;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #8fb0ff;
+  --md-accent-fg-color--transparent: #8fb0ff1a;
+  --md-typeset-a-color: #b9a6ff;
+}
+
+/* The header icon is a small square mark; give it a little more room than the default 1.2rem. */
+.md-header__button.md-logo img {
+  height: 1.6rem;
+  width: 1.6rem;
+}
+
+/*
+ * The home page (README.md) shows the full wordmark inside its <h1>. The
+ * <picture> element there follows the operating system's colour scheme, which
+ * is what GitHub needs. The site also has its own light/dark switch, so these
+ * two rules pick the wordmark that matches the scheme the reader chose.
+ */
+.md-typeset h1 img[alt="ApplyGo"] {
+  display: block;
+  margin: 0.4rem auto 0;
+  max-width: min(520px, 90%);
+}
+[data-md-color-scheme="default"] .md-typeset h1 img[alt="ApplyGo"] {
+  content: url("applygo-logo.png");
+}
+[data-md-color-scheme="slate"] .md-typeset h1 img[alt="ApplyGo"] {
+  content: url("applygo-logo-dark.png");
+}

@@ -1,0 +1,63 @@
+name: ApplyGo CI browser
+
+# Real-browser dashboard rendering and the apply engine's fixture tests. Split
+# out of ci.yml so its runner (the most expensive CI job) starts only when a
+# change can affect it (see the cost notes there). workflow_dispatch runs it on
+# demand.
+on:
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'apply/**'
+      - 'examples/**'
+      - 'scripts/build/**'
+      - 'scripts/verify/verify-dashboard-browser.mjs'
+      - 'package.json'
+      - 'vercel.json'
+      - '.github/workflows/ci-browser.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-browser-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
+          npx playwright install --with-deps webkit chromium
+          # The resume template font (Carlito, metric-compatible with Calibri); the resume QA gate
+          # rejects PDFs rendered in a fallback font.
+          sudo apt-get install -y --no-install-recommends fonts-crosextra-carlito
+
+      - name: Build configured dashboard and test actual browser rendering
+        env:
+          # Checked by the build; the browser test serves /api/dashboard itself.
+          APPLYGO_DASHBOARD_API_URL: https://br-fixture-dashboardapi.compute.c-0.region.aws.neon.tech
+        run: |
+          npm run build
+          node scripts/verify/verify-dashboard-browser.mjs
+
+      - name: Test apply engine against local fixtures
+        run: npm run test:apply-browser
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-browser-evidence
+          path: browser-evidence/
+          # Test evidence is only read right after the run; keep it briefly to avoid storage charges.
+          retention-days: 3

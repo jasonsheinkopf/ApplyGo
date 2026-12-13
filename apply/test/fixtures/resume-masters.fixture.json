@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "name": "Avery Quill",
+ "contact": "avery.quill@example.test | github.com/example-avery | Springfield, OR",
+ "style": {"font": "Calibri", "accent": "1F3A5F"},
+ "masters": {
+  "eng": {
+   "headline": "Applied AI Engineer",
+   "skills_first": false,
+   "sections": [
+    {"title": "HIGHLIGHTS", "kind": "labeled", "items": [
+     ["Production ML", "Shipped a demand forecasting model used by 40 regional stores at Lumen Orchard Analytics."],
+     ["Agents", "Built an evaluation harness for tool-using assistants with tracked experiments."],
+     ["Field work", "Installed and debugged sensor kits with customer engineering teams."],
+     ["Teaching", "Taught evening Python workshops for six years."],
+     ["Research", "Coauthored a workshop paper on sensor fusion."]
+    ]},
+    {"title": "SKILLS", "kind": "labeled", "items": [
+     ["Languages", "Python, TypeScript, SQL"],
+     ["ML", "PyTorch, scikit-learn, pandas"]
+    ]},
+    {"title": "EXPERIENCE", "kind": "roles", "items": [
+     ["ML Engineer | Lumen Orchard Analytics", "Mar 2023 - Present", [
+      "Built the forecasting pipeline and its nightly retraining job.",
+      "Cut failed pipeline runs by 40% across 120 sources."
+     ]],
+     ["Data Analyst | Copper Lane Logistics", "Jun 2020 - Feb 2023", [
+      "Automated weekly carrier reports in Python."
+     ]]
+    ]},
+    {"title": "EDUCATION", "kind": "roles", "items": [
+     ["M.S., Computer Science | Example State University", "2022", []]
+    ]}
+   ]
+  },
+  "teach": {
+   "headline": "Technical Trainer",
+   "skills_first": true,
+   "sections": [
+    {"title": "HIGHLIGHTS", "kind": "labeled", "items": [["Teaching", "Taught evening Python workshops for six years."]]},
+    {"title": "SKILLS", "kind": "labeled", "items": [["Training", "workshops, curriculum design"]]},
+    {"title": "EXPERIENCE", "kind": "roles", "items": [["Workshop Instructor | Example Community College", "2017 - 2023", ["Designed a ten-week Python course."]]]},
+    {"title": "EDUCATION", "kind": "plain", "items": ["M.S., Computer Science"]}
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+These jobs are for ApplyGo. Three labs from the robotics meetup:
+
+1. Acme (Physical AI — robotic labs)
+- Careers: https://acme.test/careers
+- ATS: Ashby — https://jobs.ashbyhq.com/acmelabs
+- Roles: Robotics Software Engineer
+
+2. Globex (Austin, TX) — warehouse automation
+- Board: https://jobs.lever.co/globex
+
+3. Initech (Series B robotics; hiring
+- Careers: https://initech.test/jobs
+
+— Muse

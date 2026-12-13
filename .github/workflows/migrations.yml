@@ -1,0 +1,70 @@
+name: ApplyGo Neon migrations
+
+# Applies every file in neon/migrations, in order, to an empty PostgreSQL 16
+# database with the repository's own runner (`node neon/migrate.mjs fresh`),
+# replays it to prove the ledger skips applied files, then loads the reference
+# seeds the way a new installation does (docs/getting-started/install.md §2).
+# No secrets, no Neon: the database is a throwaway service container.
+#
+# The pipeline harness (scripts/verify/verify-pipeline.mjs) replays the same files and
+# runs the SQL regressions and the service sweep in ci-pipeline.yml, so it is
+# not repeated here.
+on:
+  pull_request:
+    paths:
+      - 'neon/**'
+      - 'scripts/ci/ci-neon-migrations.sh'
+      - '.github/workflows/migrations.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'neon/**'
+      - 'scripts/ci/ci-neon-migrations.sh'
+      - '.github/workflows/migrations.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrations-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fresh-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # libpq settings for psql/createdb; a disposable local server only.
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      APPLYGO_MIGRATION_TARGET_DATABASE: applygo_production
+      APPLYGO_MIGRATION_REPORT: migration-report.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install the migration runner's dependencies
+        run: npm ci --prefix neon --no-audit --no-fund
+
+      - name: Create an empty database
+        run: createdb applygo_production
+
+      - name: Apply every Neon migration to the empty database
+        run: scripts/ci/ci-neon-migrations.sh

@@ -1,0 +1,15 @@
+{
+  "_comment": "Known personal-data findings still on this branch, per file and rule (counts only). The guard fails when a count rises; lower it with node scripts/checks/check-private-data.mjs --update-baseline.",
+  "files": {
+    "neon/migrations/002_functions.sql": {
+      "denylist": 1,
+      "timezone": 3
+    },
+    "neon/migrations/005_public_rpcs_security.sql": {
+      "denylist": 3
+    },
+    "neon/migrations/007_dashboard_snapshot_reviewed_jobs.sql": {
+      "denylist": 3
+    }
+  }
+}

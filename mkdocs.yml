@@ -1,0 +1,226 @@
+# The ApplyGo documentation site (MkDocs with the Material theme).
+#
+# Build it locally (Python 3.10+):
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-docs.txt
+#   .venv/bin/mkdocs serve            # preview at http://127.0.0.1:8000
+#   .venv/bin/mkdocs build --strict   # what CI runs (.github/workflows/docs.yml)
+#
+# Pages keep their repository paths: the home page is README.md, the guides are
+# docs/..., the playbooks are playbooks/.... docs/mkdocs-hooks.py picks the
+# published files and turns links to code into links to the file on GitHub.
+# Every page listed below is also listed in docs/README.md, the map of the docs.
+site_name: ApplyGo
+site_description: A job-search service run by your own AI assistant, on your own private database.
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: true
+
+hooks:
+  - docs/mkdocs-hooks.py
+
+watch:
+  - README.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - playbooks
+
+theme:
+  name: material
+  # The square "R" mark, cropped from the wordmark; the home page shows the full wordmark.
+  logo: docs/assets/applygo-mark.png
+  favicon: docs/assets/applygo-mark.png
+  font: false # system fonts; no request to Google Fonts
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+  # The logo's colours; `custom` reads them from docs/assets/site.css.
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra_css:
+  - docs/assets/site.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        # Material renders these fences as Mermaid diagrams.
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+# Redirect stubs (one line pointing at the new page) are built, so old links
+# keep working, but they are not in the navigation.
+not_in_nav: |
+  /START_HERE.md
+  /docs/automation/routines/*.md
+  /docs/security/model.md
+  /docs/troubleshooting/error-log.md
+  /docs/development/neon-functions-cutover.md
+  /docs/database/applications-documents.md
+  /docs/database/identity-evidence.md
+  /docs/database/jobs-ats.md
+  /docs/database/search-optimization.md
+
+nav:
+  - Get started:
+      # The home page. Its heading is the logo image, so the title is given here.
+      - Home: README.md
+      - What it costs: docs/getting-started/costs.md
+      - Which assistant: docs/getting-started/which-assistant.md
+      - Install: docs/getting-started/install.md
+      - Setup from scratch: docs/getting-started/replication-guide.md
+      - Installation manifest: docs/getting-started/installation-manifest.md
+      - Connect your assistant: docs/getting-started/connect-assistant.md
+      - Deploy the dashboard: docs/getting-started/vercel-dashboard.md
+      - Build your profile: docs/onboarding/profile.md
+      - Responsible use: docs/responsible-use.md
+      - For assistants (AGENTS.md): AGENTS.md
+      - Map of the docs: docs/README.md
+  - How it works:
+      - Overview: docs/architecture/overview.md
+      - Design decisions: docs/architecture/design-decisions.md
+      - The daily loop: docs/architecture/daily-loop.md
+      - Setup and onboarding: docs/architecture/setup-and-onboarding.md
+      - Where data lives: docs/architecture/where-data-lives.md
+      - Access and security: docs/architecture/access-and-security.md
+      - Several people: docs/architecture/multi-person.md
+      - Database map: docs/architecture/database-map.md
+      - Open-source model: docs/architecture/open-source-model.md
+      - The search loop: docs/search/production-loop.md
+      - Hard filters before saving: docs/architecture/pre-persistence-hard-filters.md
+      - Job boards (ATS): docs/ats/hydration.md
+      - Open jobs dataset: docs/ats/open-jobs-dataset.md
+      - Job tags: docs/search/job-tags.md
+      - The optimizer: docs/optimizer/feedback-loop.md
+      - The dashboard: docs/observability/dashboard.md
+  - Run it:
+      - Scheduled tasks: docs/automation/scheduled-tasks.md
+      - Routines:
+          - playbooks/routines/README.md
+          - playbooks/routines/preamble-shell.md
+          - playbooks/routines/preamble-connector.md
+          - playbooks/routines/job-search-funnel.md
+          - playbooks/routines/gmail-lifecycle-leads.md
+          - playbooks/routines/funnel-repair.md
+          - playbooks/routines/search-only-scout.md
+          - playbooks/routines/source-resolution.md
+          - playbooks/routines/discovery.md
+          - playbooks/routines/recommendation-qa.md
+          - playbooks/routines/morning-shortlist.md
+      - Discovery lanes: docs/automation/discovery-lanes.md
+      - Parallel job-board sweep: docs/automation/parallel-sweep.md
+      - Operator sweep runner: docs/automation/operator-sweep.md
+      - Worker issue queue: docs/automation/worker-queue.md
+      - Auto-apply: docs/automation/auto-apply.md
+      - Résumé tailoring: docs/automation/resume-tailoring.md
+      - Prompt versioning: docs/automation/prompt-versioning.md
+      - Playbooks:
+          - playbooks/README.md
+          - playbooks/shared.md
+          - Setup:
+              - playbooks/setup/README.md
+              - playbooks/setup/bootstrap.md
+              - playbooks/setup/profile-onboarding.md
+              - playbooks/setup/evidence-capture.md
+              - playbooks/setup/search-preferences.md
+              - playbooks/setup/dashboard-access.md
+          - Search:
+              - playbooks/search/README.md
+              - playbooks/search/production-search.md
+              - playbooks/search/scheduled-job-search.md
+              - playbooks/search/source-coverage.md
+              - playbooks/search/funnel-stage-integrity.md
+              - playbooks/search/manual-lead-intake.md
+              - playbooks/search/repost-detection.md
+              - playbooks/search/lane-job-processing.md
+          - Applications:
+              - playbooks/applications/README.md
+              - playbooks/applications/application-state.md
+              - playbooks/applications/gmail-lifecycle-intake.md
+              - playbooks/applications/resume-generation.md
+              - playbooks/applications/chrome-apply-agent.md
+          - Outreach:
+              - playbooks/outreach/README.md
+              - playbooks/outreach/network-outreach.md
+              - playbooks/outreach/linkedin-outreach-agent.md
+              - playbooks/outreach/email-outreach.md
+          - Discovery:
+              - playbooks/discovery/README.md
+              - playbooks/discovery/company-discovery.md
+              - playbooks/discovery/ats-investigation.md
+              - playbooks/discovery/historical-discovery.md
+              - playbooks/discovery/lane-ats-resolution.md
+              - playbooks/discovery/lane-company-discovery.md
+              - playbooks/discovery/lane-engineering-company-discovery.md
+              - playbooks/discovery/lane-role-discovery.md
+          - Maintenance:
+              - playbooks/maintenance/README.md
+              - playbooks/maintenance/funnel-repair.md
+              - playbooks/maintenance/troubleshooting.md
+              - playbooks/maintenance/dashboard-status.md
+              - playbooks/maintenance/optimizer.md
+              - playbooks/maintenance/schema-evolution.md
+              - playbooks/maintenance/stale-issue-reconciliation.md
+              - playbooks/maintenance/lane-repo-presentation.md
+  - Operate and fix:
+      - Health checks and incidents: docs/troubleshooting/health-checks.md
+      - Whole-pipeline verification: docs/troubleshooting/pipeline-verification.md
+      - Fresh operator session: docs/operator/fresh-session.md
+      - Operator cycle helpers: docs/operator/cycle-helpers.md
+      - Deploy the functions: docs/development/deploy-functions.md
+      - Dashboard deploys from GitHub: docs/automation/vercel-production-sync.md
+  - Reference:
+      - ApplyGo MCP tools: docs/automation/applygo-mcp.md
+      - Database tables: docs/database/schema.md
+      - Database and functions (neon/): neon/README.md
+      - ATS hydrator function: neon/functions/src/career-ats-hydrator/README.md
+  - Contribute:
+      - CONTRIBUTING.md
+      - Build and verify: docs/development/verification.md
+      - Schema changes: docs/development/schema-evolution.md
+      - Parallel agent work: docs/development/agent-issues.md
+      - Code folders:
+          - apply/: apply/README.md
+          - api/: api/README.md
+          - web/: web/README.md
+          - scripts/: scripts/README.md
+          - examples/: examples/README.md
+      - Security policy: SECURITY.md
+      - Code of conduct: CODE_OF_CONDUCT.md
+      - Changelog: CHANGELOG.md

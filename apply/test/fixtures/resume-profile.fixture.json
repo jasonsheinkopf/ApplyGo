@@ -1,0 +1,68 @@
+{
+ "_comment": "Fictional resume profile for tests. Avery Quill and every employer, school and number here are invented.",
+ "schema_version": 1,
+ "identity": {
+  "name": "Avery Quill",
+  "email": "avery.quill@example.test",
+  "phone": "(555) 010-0123",
+  "location": "Springfield, OR",
+  "links": ["example.test/avery-quill"]
+ },
+ "headline": "Data Engineer building reliable analytics platforms",
+ "experience": [
+  {
+   "id": "role-lumen",
+   "organization": "Lumen Orchard Analytics",
+   "title": "Senior Data Engineer",
+   "location": "Remote",
+   "start": "2022",
+   "end": null,
+   "bullets": [
+    {"id": "lumen-pipeline", "text": "Rebuilt the nightly ingestion pipeline in Python and Airflow, cutting failed runs by 40% across 120 sources.", "tags": ["pipelines", "python"], "priority": 1},
+    {"id": "lumen-warehouse", "text": "Moved 9 reporting marts from ad hoc SQL scripts to dbt models with tests on every merge.", "tags": ["warehouse", "sql"], "priority": 2},
+    {"id": "lumen-mentor", "text": "Mentored 3 analysts through their first production data models.", "tags": ["leadership"], "priority": 4},
+    {"id": "lumen-oncall", "text": "Wrote the on-call runbook and led a rotation of 5 engineers.", "tags": ["leadership", "operations"], "priority": 5}
+   ]
+  },
+  {
+   "id": "role-copper",
+   "organization": "Copperline Freight",
+   "title": "Data Engineer",
+   "location": "Springfield, OR",
+   "start": "2019",
+   "end": "2022",
+   "bullets": [
+    {"id": "copper-streaming", "text": "Built a Kafka stream that delivered shipment events to dispatch dashboards within 30 seconds.", "tags": ["streaming", "pipelines"], "priority": 2},
+    {"id": "copper-cost", "text": "Reduced warehouse spend by $18,000 a year by partitioning the largest Postgres tables.", "tags": ["warehouse", "cost"], "priority": 3},
+    {"id": "copper-docs", "text": "Documented the event schema for 4 partner teams.", "tags": ["documentation"], "priority": 6}
+   ]
+  },
+  {
+   "id": "role-maple",
+   "organization": "Maple Row Middle School",
+   "title": "Mathematics Teacher",
+   "location": "Springfield, OR",
+   "start": "2015",
+   "end": "2019",
+   "bullets": [
+    {"id": "maple-curriculum", "text": "Designed a data literacy unit taught to 150 students each year.", "tags": ["teaching"], "priority": 3},
+    {"id": "maple-club", "text": "Started the after-school coding club.", "tags": ["teaching", "leadership"], "priority": 7}
+   ]
+  }
+ ],
+ "education": [
+  {"id": "edu-ms", "institution": "Cascadia State University", "credential": "M.S. Data Science", "year": "2019"},
+  {"id": "edu-ba", "institution": "Willamette Valley College", "credential": "B.A. Mathematics", "year": "2014"}
+ ],
+ "skills": [
+  {"group": "Languages", "items": ["Python", "SQL"]},
+  {"group": "Data", "items": ["Airflow", "dbt", "Kafka", "Postgres"]},
+  {"group": "Practice", "items": ["Data modeling", "Mentoring", "Technical writing"]}
+ ],
+ "facts": [
+  {"id": "fact-team", "text": "Led data platform work for a team of 5 engineers at Lumen Orchard Analytics."}
+ ],
+ "corrections": [
+  {"wrong": "Chief Data Wrangler", "right": "Senior Data Engineer", "reason": "fictional example of a retired title"}
+ ]
+}

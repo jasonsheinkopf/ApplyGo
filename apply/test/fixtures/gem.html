@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fictional Gem-style application</title>
+<style>body{font:14px sans-serif;margin:24px}.q{margin:10px 0}[role=listbox]{border:1px solid #333;background:#fff}[role=option]{padding:3px;cursor:pointer}</style>
+</head><body>
+<!-- Structure modeled on a Gem job page: inputs without ids or names. All content is fictional. -->
+<h1>Example Corp: Research Engineer</h1>
+<div id="form">
+ <div class="q"><label>First name *<input type="text" required></label></div>
+ <div class="q"><label>Last name *<input type="text" required></label></div>
+ <div class="q"><label>Email *<input type="text" required></label></div>
+ <div class="q"><label>LinkedIn profile<input type="text"></label></div>
+ <div class="q"><label>Location *<input type="text" role="combobox" required data-options='["Springfield, Oregon, United States"]'></label></div>
+ <div class="q"><label>Resume *<input type="file"></label></div>
+ <fieldset class="q"><legend>Do you require visa sponsorship? *</legend>
+  <label><input type="radio" name="g-sp" value="Yes" required>Yes</label><label><input type="radio" name="g-sp" value="No" required>No</label></fieldset>
+ <div class="q"><label>Are you willing to travel up to 25% of the time? Please explain. *<textarea required></textarea></label></div>
+ <button type="button" id="apply">Apply without saving</button>
+</div>
+<script>
+ if(new URLSearchParams(location.search).get('human'))document.getElementById('form').insertAdjacentHTML('afterbegin','<div class="q"><label>Are you a human? Type yes to confirm *<input type="text" id="human-q" required></label></div>');
+</script>
+<script src="combo.js"></script>
+<script>
+ document.getElementById('apply').onclick=async()=>{
+  const out={};document.querySelectorAll('#form input,#form textarea').forEach((e,i)=>{if(e.type==='file')out['file']=e.files.length?'uploaded':'';else if(e.type==='radio'){if(e.checked)out[e.name]=e.value;}else out[(e.closest('label,fieldset')?.innerText||String(i)).split('\n')[0].trim()]=e.value;});
+  await fetch('/record/gem-form',{method:'POST',body:JSON.stringify(out)});
+  document.getElementById('form').innerHTML='<h2>Thank you! Your application was submitted.</h2>';
+ };
+</script>
+</body></html>

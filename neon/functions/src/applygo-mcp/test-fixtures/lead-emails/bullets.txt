@@ -1,0 +1,29 @@
+Hey — please inspect these companies and see if we can add them to the ATS.
+
+**Example Co** — developer tools for robot fleets
+- Careers: https://example.test/careers
+- ATS: Ashby — board root https://jobs.ashbyhq.com/exampleco
+- Location: San Francisco HQ; hybrid
+- Roles: Developer Relations Engineer — strong overlap with teaching background; Solutions Engineer
+- Pay: pay unverified, likely in band
+
+**Northwind Robotics** — warehouse manipulation startup
+- Careers: https://northwind.test/jobs
+- ATS unknown (custom form)
+- Location: Oakland, CA (onsite)
+- Roles: Robotics Software Engineer
+- Pay: $150k–$190k listed on careers page
+
+**Fabrikam Labs** — applied AI for labs
+- Careers: https://fabrikam.test/careers
+- ATS: Teamtailor https://fabrikam-labs.teamtailor.com/jobs
+- Location: Remote (US)
+- Roles: Forward Deployed Engineer
+
+**Contoso Devices** — medical device test automation
+- Careers: https://contoso.test/careers
+- ATS: Greenhouse (https://job-boards.greenhouse.io/contosodevices/jobs/4012345007)
+- Location: Fresno, CA
+- Roles: Test Automation Engineer
+
+— Muse

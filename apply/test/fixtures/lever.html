@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fictional Lever-style application</title>
+<style>body{font:14px sans-serif;margin:24px}li.application-question{list-style:none;margin:10px 0}</style>
+</head><body>
+<!-- Structure modeled on a Lever apply page. All content is fictional. -->
+<h1>Example Corp: Research Engineer</h1>
+<form id="application-form" onsubmit="return false">
+<ul>
+ <li class="application-question"><label for="resume-upload-input">Resume/CV*</label><input id="resume-upload-input" name="resume" type="file"></li>
+ <li class="application-question"><label for="lv-name">Full name*</label><input id="lv-name" name="name" type="text" required></li>
+ <li class="application-question"><label for="lv-email">Email*</label><input id="lv-email" name="email" type="email" required></li>
+ <li class="application-question"><label for="lv-phone">Phone</label><input id="lv-phone" name="phone" type="text"></li>
+ <li class="application-question"><label for="lv-loc">Current location</label><input id="lv-loc" name="location" type="text"></li>
+ <li class="application-question"><label for="lv-org">Current company</label><input id="lv-org" name="org" type="text"></li>
+ <li class="application-question"><label for="lv-li">LinkedIn URL</label><input id="lv-li" name="urls[LinkedIn]" type="text"></li>
+ <li class="application-question custom-question"><div class="application-label">Are you open to relocation?*</div>
+  <label><input type="radio" name="cards[c0ffee][field0]" value="Yes" required> Yes</label>
+  <label><input type="radio" name="cards[c0ffee][field0]" value="No" required> No</label></li>
+ <li class="application-question custom-question"><label for="lv-why">What draws you to this role?*</label><textarea id="lv-why" name="cards[c0ffee][field1]" required></textarea></li>
+ <li class="application-question"><label for="lv-g">Gender</label><select id="lv-g" name="eeo[gender]"><option value="">Select ...</option><option>Male</option><option>Female</option><option>Decline to self-identify</option></select></li>
+ <li class="application-question"><label for="lv-r">Race</label><select id="lv-r" name="eeo[race]"><option value="">Select ...</option><option>Asian</option><option>White</option><option>Decline to self-identify</option></select></li>
+ <li class="application-question"><label for="lv-v">Veteran status</label><select id="lv-v" name="eeo[veteran]"><option value="">Select ...</option><option>I am a veteran</option><option>I am not a veteran</option><option>Decline to self-identify</option></select></li>
+</ul>
+<div id="captcha-slot"></div>
+<button type="button" id="btn-submit">Submit application</button>
+</form>
+<script src="combo.js"></script>
+<script>
+ // Lever commonly raises an hCaptcha challenge after the submit click.
+ document.getElementById('btn-submit').onclick=async()=>{
+  await recordSubmission('lever-click');
+  const f=document.createElement('iframe');f.src='/hcaptcha.com/challenge?frame=challenge';f.width='400';f.height='480';f.title='hCaptcha challenge';
+  document.getElementById('captcha-slot').appendChild(f);
+ };
+</script>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "applygo-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node scripts/build/build-dashboard.mjs && node scripts/build/cache-bust-dashboard-assets.mjs && node scripts/build/add-csp.mjs",
+    "build:demo": "npm run build && node scripts/build/build-demo.mjs",
+    "check": "node scripts/checks/check-documentation.mjs && node scripts/checks/check-private-data.mjs && node --test 'scripts/*.test.mjs' 'scripts/!(verify)/**/*.test.mjs' 'web/tests/*.test.mjs' 'api/**/*.test.mjs' 'apply/test/!(*.browser).test.mjs'",
+    "verify:pipeline": "node scripts/verify/verify-pipeline.mjs",
+    "test:apply-browser": "APPLYGO_APPLY_REQUIRE_BROWSER=1 node --test apply/test/providers.browser.test.mjs apply/test/resume.browser.test.mjs"
+  }
+}

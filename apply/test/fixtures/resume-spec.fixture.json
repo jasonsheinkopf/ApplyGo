@@ -1,0 +1,13 @@
+{
+ "_comment": "Fictional tailoring spec for an invented employer.",
+ "schema_version": 1,
+ "job": {"company": "Example Corp", "title": "Senior Data Engineer"},
+ "headline": "Senior Data Engineer for reliable Python and Airflow pipelines",
+ "lead_highlight": {
+  "text": "Cut failed pipeline runs by 40% across 120 sources at Lumen Orchard Analytics.",
+  "evidence": ["lumen-pipeline"]
+ },
+ "emphasis": ["pipelines", "streaming"],
+ "bullet_order": {"role-copper": ["copper-streaming", "copper-cost"]},
+ "skills_order": ["Data", "Languages"]
+}

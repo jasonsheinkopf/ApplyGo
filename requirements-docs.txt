@@ -1,0 +1,9 @@
+# The documentation site (mkdocs.yml). Install into a virtual environment outside the repository:
+#   python3 -m venv /tmp/applygo-docs-venv
+#   /tmp/applygo-docs-venv/bin/pip install -r requirements-docs.txt
+#   /tmp/applygo-docs-venv/bin/mkdocs build --strict --site-dir /tmp/applygo-site
+mkdocs==1.6.1
+mkdocs-material==9.8.1
+pymdown-extensions==13.1.2
+Markdown==3.11.4
+Pygments==2.21.0

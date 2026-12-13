@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fictional Ashby-style application</title>
+<style>body{font:14px sans-serif;margin:24px}._fieldEntry_f1{margin:10px 0}button[aria-pressed=true]{background:#222;color:#fff}[role=listbox]{border:1px solid #333;background:#fff}[role=option]{padding:3px;cursor:pointer}.grecaptcha-badge{width:256px;height:60px;position:fixed;right:0;bottom:0;background:#ddd}
+ /* Ashby draws the required asterisk with CSS, so it is not in the label's text. */
+ ._required_f1::after{content:"*"}
+ /* Ashby-style custom radios: the real input is transparent and the label is what you see and click. */
+ ._option_f1{position:relative;padding-left:30px;min-height:24px;margin:4px 0}
+ ._radio_f1{position:absolute;left:0;top:0;margin:0;width:24px;height:24px;display:block;opacity:0}
+ ._option_f1 label::before{content:"";position:absolute;left:4px;top:4px;width:14px;height:14px;border:1px solid #333;border-radius:50%}
+ ._option_f1 input:checked+label::before{background:#222}
+ .trap_f1{position:absolute;left:-10000px;top:0}</style>
+</head><body>
+<!-- Structure modeled on an Ashby application form. All content is fictional. -->
+<h1>Example Corp: Research Engineer</h1>
+<div id="form">
+ <div class="_fieldEntry_f1"><label for="_systemfield_name">Name*</label><input id="_systemfield_name" name="_systemfield_name" type="text" required></div>
+ <div class="_fieldEntry_f1"><label for="_systemfield_email">Email*</label><input id="_systemfield_email" name="_systemfield_email" type="email" required></div>
+ <div class="_fieldEntry_f1"><label for="_systemfield_resume">Resume*</label><input id="_systemfield_resume" type="file"></div>
+ <div class="_fieldEntry_f1"><label for="9f2_phone">Phone</label><input id="9f2_phone" name="9f2_phone" type="tel"></div>
+ <div class="_fieldEntry_f1"><label for="9f2_linkedin">LinkedIn Profile</label><input id="9f2_linkedin" type="text"></div>
+ <div class="_fieldEntry_f1"><label>Will you now or in the future require visa sponsorship?*</label><div><button type="button" class="_yesno_a">Yes</button><button type="button" class="_yesno_a">No</button></div></div>
+ <div class="_fieldEntry_f1"><label>Are you open to working on-site three days a week?*</label><div><button type="button" class="_yesno_a">Yes</button><button type="button" class="_yesno_a">No</button></div></div>
+ <fieldset class="_fieldEntry_f1"><legend>Which team interests you most?*</legend>
+  <input type="radio" id="t1" name="4d1e_team" value="Platform" required><label for="t1">Platform</label>
+  <input type="radio" id="t2" name="4d1e_team" value="Research" required><label for="t2">Research</label>
+ </fieldset>
+ <div class="_fieldEntry_f1"><label>Earliest start date</label><input type="text" placeholder="MM/DD/YYYY" class="date"></div>
+ <div class="_fieldEntry_f1"><label for="4d1e_location" class="_heading_f1 _required_f1">Location</label><input type="text" id="4d1e_location" role="combobox" placeholder="Start typing..." data-options='["Springfield, Illinois, United States","Springfield, Oregon, United States","Shelbyville, Oregon, United States"]'></div>
+ <!-- Required radio groups as Ashby renders them: no required attribute, opacity-0 inputs, the asterisk in the heading. -->
+ <div class="_fieldEntry_f1"><label class="_heading_f1 _required_f1">Are you located near one of Example Corp's US offices?</label>
+  <div class="_option_f1"><input type="radio" class="_radio_f1" name="7c41a2e0_9b3d_office" id="7c41a2e0_9b3d_office-labeled-radio-0" value="Yes, I am located near an office"><label for="7c41a2e0_9b3d_office-labeled-radio-0">Yes, I am located near an office</label></div>
+  <div class="_option_f1"><input type="radio" class="_radio_f1" name="7c41a2e0_9b3d_office" id="7c41a2e0_9b3d_office-labeled-radio-1" value="No, I am not located near an office"><label for="7c41a2e0_9b3d_office-labeled-radio-1">No, I am not located near an office</label></div>
+ </div>
+ <!-- A conditional question goes here about half a second after "No" is picked above, like Ashby's. -->
+ <div id="relocate_slot"></div>
+ <div class="_fieldEntry_f1"><label class="_heading_f1">How would you prefer to receive updates about your application?*</label>
+  <div class="_option_f1"><input type="radio" class="_radio_f1" name="2e9f6b10_51ac_updates" id="2e9f6b10_51ac_updates-labeled-radio-0" value="By Phone"><label for="2e9f6b10_51ac_updates-labeled-radio-0">By Phone</label></div>
+  <div class="_option_f1"><input type="radio" class="_radio_f1" name="2e9f6b10_51ac_updates" id="2e9f6b10_51ac_updates-labeled-radio-1" value="By Email"><label for="2e9f6b10_51ac_updates-labeled-radio-1">By Email</label></div>
+ </div>
+ <!-- A trap control: transparent like the custom radios, but its label is off screen too. It must stay hidden. -->
+ <div class="_fieldEntry_f1 trap_f1"><label class="_heading_f1 _required_f1">Preferred contact window</label>
+  <div class="_option_f1"><input type="checkbox" class="_radio_f1" name="5b0d_window" id="5b0d_window-0" value="Evenings" tabindex="-1"><label for="5b0d_window-0">Evenings</label></div>
+ </div>
+ <h3>Voluntary Self-Identification</h3>
+ <div class="_fieldEntry_f1"><label for="eeo_gender">Gender</label><select id="eeo_gender" name="gender"><option value="">Select...</option><option>Male</option><option>Female</option><option>Decline to self-identify</option></select></div>
+ <div class="_fieldEntry_f1"><label for="eeo_race">Race</label><select id="eeo_race" name="race"><option value="">Select...</option><option>Asian</option><option>White</option><option>Decline to self-identify</option></select></div>
+ <fieldset class="_fieldEntry_f1"><legend>Veteran Status*</legend>
+  <input type="radio" id="v1" name="eeo_veteran" value="I am a protected veteran" required><label for="v1">I am a protected veteran</label>
+  <input type="radio" id="v2" name="eeo_veteran" value="I am not a protected veteran" required><label for="v2">I am not a protected veteran</label>
+ </fieldset>
+ <button type="button" id="submit">Submit Application</button>
+ <p id="err"></p>
+</div>
+<div class="grecaptcha-badge"></div>
+<script src="combo.js"></script>
+<script>
+ const yesNo=root=>root.querySelectorAll('._yesno_a').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');}));
+ yesNo(document);
+ document.querySelectorAll('input[name="7c41a2e0_9b3d_office"]').forEach(r=>r.addEventListener('change',()=>{
+  const slot=document.getElementById('relocate_slot');slot.innerHTML='';
+  if(r.value.startsWith('No'))setTimeout(()=>{
+   slot.innerHTML='<div class="_fieldEntry_f1"><label>Are you willing and able to relocate to Springfield?*</label><div><button type="button" class="_yesno_a">Yes</button><button type="button" class="_yesno_a">No</button></div></div>';
+   yesNo(slot);
+  },500);
+ }));
+ document.getElementById('submit').onclick=async()=>{
+  const yn={};document.querySelectorAll('._fieldEntry_f1').forEach(f=>{const on=f.querySelector('button[aria-pressed=true]');if(on)yn[f.querySelector('label').innerText]=on.innerText;});
+  await recordSubmission('ashby-form',{yesno:yn,date:document.querySelector('.date').value});
+  // Ashby's invisible reCAPTCHA can reject a submission as spam; the fixture always does when ?spam=1.
+  if(new URLSearchParams(location.search).get('spam'))document.getElementById('err').textContent='Your application submission was flagged as possible spam.';
+  else document.getElementById('form').innerHTML='<h2>Thank you for applying!</h2><p>Your application has been submitted.</p>';
+ };
+</script>
+</body></html>

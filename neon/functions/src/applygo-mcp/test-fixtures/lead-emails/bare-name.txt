@@ -1,0 +1,10 @@
+Hey — please inspect these companies and see if we can add them to the ATS.
+
+Example Labs Inc
+- Careers: https://app.trinethire.com/companies/12345-example-labs-inc/jobs/999-applied-ml-engineer
+- ATS: TriNet Hire — https://app.trinethire.com/companies/12345-example-labs-inc/jobs
+- Location: Palo Alto, CA
+- Roles: Applied ML Engineer (Full-time).
+- Pay: verified $150,000–$200,000 base
+
+— Muse
